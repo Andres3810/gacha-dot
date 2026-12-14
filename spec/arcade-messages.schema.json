@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Mensajes locales de espectadores de arcade",
+  "type":"object", "additionalProperties":false,
+  "required":["schema_version","source_swf_sha256","intro","roll"],
+  "properties":{
+    "schema_version":{"const":1},
+    "source_swf_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$","maxLength":64},
+    "intro":{"$ref":"#/$defs/strings"},"roll":{"$ref":"#/$defs/strings"}
+  },
+  "$defs":{"strings":{"type":"array","items":{"type":"string","minLength":1}}},
+  "if":{"properties":{"source_swf_sha256":{"const":"e593966fb0352765ede2dc534dd25fa8748737314092edcdf2edd1a59dc3bc37"}}},
+  "then":{"properties":{"intro":{"minItems":6,"maxItems":6},"roll":{"minItems":100,"maxItems":100}}},
+  "else":{"properties":{"intro":{"maxItems":0},"roll":{"maxItems":0}}}
+}

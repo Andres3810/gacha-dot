@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Progresión local de Units v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "source_swf_sha256", "initial", "levels", "skills", "enhance", "awaken"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_swf_sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+    "initial": {
+      "type": "object", "additionalProperties": false,
+      "required": ["copies", "xp", "active", "passive", "stock", "parties", "pet_parties", "party", "pet_party"],
+      "properties": {
+        "copies": {"$ref": "#/$defs/unitVector", "items": {"type": "integer", "minimum": -1, "maximum": 20}},
+        "xp": {"$ref": "#/$defs/unitVector", "items": {"$ref": "#/$defs/count"}},
+        "active": {"$ref": "#/$defs/ranks"}, "passive": {"$ref": "#/$defs/ranks"},
+        "stock": {"type": "array", "minItems": 150, "maxItems": 150, "items": {"type": "integer", "minimum": 0, "maximum": 100}},
+        "parties": {"type": "array", "minItems": 10, "maxItems": 10, "items": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"type": "integer", "minimum": 0, "maximum": 277}}},
+        "pet_parties": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "array", "minItems": 10, "maxItems": 10, "items": {"type": "integer", "minimum": 0, "maximum": 150}}},
+        "party": {"type": "integer", "minimum": 1, "maximum": 10}, "pet_party": {"type": "integer", "minimum": 1, "maximum": 6}
+      }
+    },
+    "levels": {"type": "array", "minItems": 100, "maxItems": 100, "items": {
+      "type": "object", "additionalProperties": false, "required": ["start", "width"],
+      "properties": {"start": {"$ref": "#/$defs/count"}, "width": {"type": "integer", "minimum": 1}}
+    }},
+    "skills": {"type": "object", "additionalProperties": false, "required": ["active", "passive"],
+      "properties": {"active": {"$ref": "#/$defs/skillPrices"}, "passive": {"$ref": "#/$defs/skillPrices"}}},
+    "enhance": {"type": "object", "additionalProperties": false, "required": ["xp", "gold_each", "max_items"],
+      "properties": {"xp": {"$ref": "#/$defs/triple", "items": {"minimum": 1}}, "gold_each": {"type": "integer", "minimum": 1}, "max_items": {"type": "integer", "minimum": 1}}},
+    "awaken": {"type": "array", "minItems": 6, "maxItems": 6, "items": {
+      "$ref": "#/$defs/price", "unevaluatedProperties": false, "required": ["level", "cap_xp", "next_xp"],
+      "properties": {"level": {"type": "integer", "minimum": 1, "maximum": 100}, "cap_xp": {"$ref": "#/$defs/count"}, "next_xp": {"type": ["integer", "null"], "minimum": 1}}
+    }}
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0}, "unitVector": {"type": "array", "minItems": 277, "maxItems": 277},
+    "ranks": {"$ref": "#/$defs/unitVector", "items": {"type": "integer", "minimum": 1, "maximum": 5}},
+    "triple": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/count"}},
+    "price": {"type": "object", "required": ["gold", "materials"], "properties": {"gold": {"$ref": "#/$defs/count"}, "materials": {"$ref": "#/$defs/triple"}}},
+    "skillPrices": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/price", "unevaluatedProperties": false}}
+  }
+}

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="Strip"]
+bg_color = Color(0.06, 0.08, 0.13, 0.88)
+
+[node name="Slot" type="Button"]
+auto_translate_mode = 2
+clip_contents = true
+
+[node name="Badge" type="Label" parent="."]
+offset_left = 3.0
+offset_top = 2.0
+theme_override_styles/normal = SubResource("Strip")
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+custom_minimum_size = Vector2(17, 0)
+
+[node name="Caption" type="Label" parent="."]
+theme_type_variation = &"UserLabel"
+auto_translate_mode = 2
+anchor_top = 0.76
+anchor_right = 1.0
+anchor_bottom = 0.98
+grow_vertical = 0
+offset_left = 3.0
+offset_right = -3.0
+theme_override_styles/normal = SubResource("Strip")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+max_lines_visible = 1

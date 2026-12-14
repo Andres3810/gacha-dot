@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Local Gacha draw index v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "source_swf_sha256", "denominator", "banners", "pools", "overflow_gold"],
+  "properties": {
+    "schema_version": {"const": 1}, "source_swf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
+    "denominator": {"const": 1000},
+    "overflow_gold": {"type": "object", "required": ["pet", "rare_pet", "unit"], "maxProperties": 3, "additionalProperties": {"$ref": "#/$defs/positive"}},
+    "pools": {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/key"}, "additionalProperties": {"$ref": "#/$defs/pool"}},
+    "banners": {"type": "array", "minItems": 18, "maxItems": 18, "items": {"$ref": "#/$defs/banner"}}
+  },
+  "$defs": {
+    "positive": {"type": "integer", "minimum": 1}, "key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"},
+    "pool": {"type": "object", "additionalProperties": false, "required": ["kind"],
+      "properties": {"kind": {"enum": ["unit", "pet", "ticket", "material"]}, "fixed": {"$ref": "#/$defs/positive"},
+        "first": {"$ref": "#/$defs/positive"}, "count": {"$ref": "#/$defs/positive"},
+        "choices": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/positive"}}},
+      "dependentRequired": {"first": ["count"], "count": ["first"]},
+      "oneOf": [{"required": ["fixed"]}, {"required": ["first", "count"]}, {"required": ["choices"]}]},
+    "offer": {"type": "object", "additionalProperties": false, "required": ["mode", "pulls", "cost", "currency", "counter"],
+      "properties": {"mode": {"type": "integer", "minimum": 1, "maximum": 11}, "pulls": {"enum": [1,10,40]},
+        "currency": {"enum": ["gems", "tickets", "gold"]}, "cost": {"$ref": "#/$defs/positive"}, "counter": {"enum": [0,1,10,40]}}},
+    "band": {"type": "object", "additionalProperties": false, "required": ["through", "pools"],
+      "properties": {"through": {"type": "integer", "minimum": 1, "maximum": 1000},
+        "pools": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/key"}}}},
+    "banner": {"type": "object", "additionalProperties": false, "required": ["page", "family", "offers", "preview", "bands"],
+      "properties": {"page": {"type": "integer", "minimum": 1, "maximum": 18}, "family": {"enum": ["standard", "elemental", "ticket", "gold", "featured"]},
+        "offers": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"$ref": "#/$defs/offer"}},
+        "preview": {"type": "array", "maxItems": 5, "items": {"type": "integer", "minimum": 1, "maximum": 277}},
+        "bands": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/band"}}}}
+  }
+}

@@ -1,0 +1,44 @@
+#!/bin/bash
+set -o pipefail
+export LC_ALL=C
+shopt -s nocasematch
+
+secret_format='(AKIA|ASIA)[A-Z0-9]{16}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[A-Za-z0-9_-]{35}|xox[baprs]-[A-Za-z0-9-]{10,}|[sr]k_live_[A-Za-z0-9]{12,}|sk-[A-Za-z0-9_-]{20,}|-----BEGIN ([A-Z0-9]+ )*PRIVATE KEY-----'
+secret_assignment="(^|[^[:alnum:]])(api[_-]?(key|token)|access[_-]?token|auth[_-]?token|client[_-]?secret|secret[_-]?key|token)[\"']?[[:space:]]*[:=][[:space:]]*[\"']?[[:alnum:]_./+=-]{8,}"
+obsolete_title='Inspector[[:blank:]]+DrawList'
+
+reject() {
+    printf 'Commit bloqueado: %s: %q\n' "$1" "$path" >&2
+    exit 1
+}
+
+# Sin deteccion de renombres, el destino siempre se revisa como alta.
+git diff --cached --raw --no-renames --no-abbrev --diff-filter=d -z -- |
+while IFS=' ' read -r -d '' old_mode mode old_id id status; do
+    IFS= read -r -d '' path || { echo 'No se pudo leer la ruta staged.' >&2; exit 1; }
+    case "$path" in
+        oracle|oracle/*|dist|dist/*|ssh|ssh/*|source-as3|source-as3/*|viewer/embedded_data|viewer/embedded_data/*|viewer/build/*|viewer/android/build/*|viewer/export_credentials.cfg|.q*/*|.nav*/*)
+            reject 'ruta o extension prohibida' ;;
+        *.webp|*.png|*.jpg|*.jpeg|*.mp3|*.ogg|*.wav|*.ttf|*.otf|*.apk|*.aab|*.swf|*.abc|*.as|*.zip|*.7z|*.bak|*.log)
+            reject 'ruta o extension prohibida' ;;
+        *.env|.env.*|*/.env.*|*.keystore|*.jks|*.pem|*.key|*.p12|*.pfx|*.exe|*.dll|*.so|*.dylib|*.pdb|*.obj|*.o|*.pck|*.tmp)
+            reject 'ruta o extension prohibida' ;;
+    esac
+    case "/$path" in
+        */target/*|*/__pycache__/*|*/.venv/*|*/node_modules/*|*/.godot/*|*/android-keystore/*|*/captures/*|*/docs-backup/*|*/.cache/*|*/.pytest_cache/*|*/.mypy_cache/*|*/.ruff_cache/*|*/ffdec*/*) reject 'directorio de desarrollo' ;;
+    esac
+    case "${path##*/}" in
+        STATE.md|flashplayer*|ffdec*.jar|id_rsa|id_dsa|id_ecdsa|id_ed25519|credentials.json|secrets.json|.DS_Store|Thumbs.db) reject 'archivo local' ;;
+    esac
+    [[ $mode == 100644 || $mode == 100755 ]] || reject 'solo archivos regulares'
+
+    # Leer el blob del indice, nunca la copia de trabajo. No imprimir el secreto.
+    git cat-file blob "$id" | grep -aiE -e "$secret_format" -e "$secret_assignment" -e "$obsolete_title" > /dev/null
+    result=("${PIPESTATUS[@]}")
+    [[ ${result[0]} == 0 ]] || reject 'no se pudo leer el blob staged'
+    case ${result[1]} in
+        0) reject 'credencial o nombre obsoleto en staging' ;;
+        1) ;;
+        *) reject 'fallo al buscar secretos' ;;
+    esac
+done || exit 1

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catálogo local de Club Presets v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "source_swf_sha256", "clubs"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_swf_sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+    "clubs": {"type": "array", "minItems": 40, "maxItems": 40, "items": {"$ref": "#/$defs/club"}}
+  },
+  "$defs": {
+    "club": {
+      "type": "object", "required": ["id", "entries"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "integer", "minimum": 1, "maximum": 40},
+        "name": {"type": "string", "minLength": 1},
+        "entries": {"type": "array", "items": {"$ref": "#/$defs/entry"}}
+      },
+      "if": {"properties": {"id": {"const": 1}}},
+      "then": {"properties": {"entries": {"minItems": 80, "maxItems": 80}}},
+      "else": {"properties": {"entries": {"minItems": 10, "maxItems": 10}}}
+    },
+    "entry": {
+      "type": "object", "required": ["pick"], "additionalProperties": false,
+      "properties": {
+        "pick": {"type": "integer", "minimum": 1, "maximum": 80},
+        "code": {"type": "string", "pattern": "^(?:[^|¦]*\\|){10}(?:(?:0|-?[1-9][0-9]{0,9})\\|){269}(?:[0-9a-fA-F]{6}\\|){165}[0-9a-fA-F]{6}(?![\\s\\S])"},
+        "status": {"enum": ["randomizer", "NO VERIFICADO"]}
+      },
+      "oneOf": [
+        {"required": ["code"]}, {"required": ["status"]}
+      ]
+    }
+  }
+}

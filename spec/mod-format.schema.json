@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Folder mod v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "author", "version", "entries"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"$ref": "#/$defs/slug"},
+    "name": {"$ref": "#/$defs/text"},
+    "author": {"$ref": "#/$defs/text"},
+    "version": {"$ref": "#/$defs/text"},
+    "description": {"type": "string"},
+    "entries": {"type": "array", "minItems": 1, "maxItems": 4096, "items": {"$ref": "#/$defs/entry"}}
+  },
+  "$defs": {
+    "slug": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "text": {"type": "string", "pattern": "\\S"},
+    "png": {
+      "type": "string", "maxLength": 240,
+      "pattern": "^(?:[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*/)*[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*\\.png$",
+      "not": {"pattern": "(?:^|/)(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:[./]|$)"}
+    },
+    "entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["entry_id", "category", "mode", "tintable"],
+      "properties": {
+        "entry_id": {"$ref": "#/$defs/slug"},
+        "category": {"enum": ["front_hair", "rear_hair", "back_hair", "ponytail", "ahoge", "eyes", "mouth", "glasses", "hat", "head_acc", "shirt", "jacket", "sleeves", "pants", "socks", "shoes", "skirt", "gloves", "cape", "scarf", "wings", "tail", "prop_right", "prop_left", "shield", "pet", "object"]},
+        "mode": {"enum": ["override", "add"]},
+        "target_id": {"type": "integer", "minimum": 1, "maximum": 386},
+        "image": {"$ref": "#/$defs/png"},
+        "tintable": {"type": "boolean"},
+        "layers": {
+          "type": "object", "additionalProperties": false, "required": ["base", "sub", "outline"],
+          "properties": {"base": {"$ref": "#/$defs/png"}, "sub": {"$ref": "#/$defs/png"}, "outline": {"$ref": "#/$defs/png"}}
+        },
+        "offset": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": -1000000, "maximum": 1000000}, "default": [0, 0]},
+        "fit": {"enum": ["auto", "raw"], "default": "auto"},
+        "scale": {"type": "number", "exclusiveMinimum": 0, "maximum": 10000, "default": 1},
+        "flip_x": {"type": "boolean", "default": false},
+        "thumbnail": {"$ref": "#/$defs/png"}
+      },
+      "allOf": [
+        {"if": {"properties": {"mode": {"const": "override"}}}, "then": {"required": ["target_id"]}, "else": {"not": {"required": ["target_id"]}}},
+        {"if": {"properties": {"tintable": {"const": true}}}, "then": {"required": ["layers"], "not": {"required": ["image"]}}, "else": {"required": ["image"], "not": {"required": ["layers"]}}},
+        {"if": {"properties": {"category": {"const": "front_hair"}}}, "then": {"properties": {"target_id": {"maximum": 323}}}},
+        {"if": {"properties": {"category": {"const": "rear_hair"}}}, "then": {"properties": {"target_id": {"maximum": 224}}}},
+        {"if": {"properties": {"category": {"const": "back_hair"}}}, "then": {"properties": {"target_id": {"maximum": 100}}}},
+        {"if": {"properties": {"category": {"const": "ponytail"}}}, "then": {"properties": {"target_id": {"maximum": 83}}}},
+        {"if": {"properties": {"category": {"const": "ahoge"}}}, "then": {"properties": {"target_id": {"maximum": 51}}}},
+        {"if": {"properties": {"category": {"const": "eyes"}}}, "then": {"properties": {"target_id": {"maximum": 125}}}},
+        {"if": {"properties": {"category": {"const": "mouth"}}}, "then": {"properties": {"target_id": {"maximum": 254}}}},
+        {"if": {"properties": {"category": {"const": "glasses"}}}, "then": {"properties": {"target_id": {"maximum": 52}}}},
+        {"if": {"properties": {"category": {"const": "hat"}}}, "then": {"properties": {"target_id": {"maximum": 120}}}},
+        {"if": {"properties": {"category": {"const": "head_acc"}}}, "then": {"properties": {"target_id": {"maximum": 215}}}},
+        {"if": {"properties": {"category": {"const": "shirt"}}}, "then": {"properties": {"target_id": {"maximum": 97}}}},
+        {"if": {"properties": {"category": {"const": "jacket"}}}, "then": {"properties": {"target_id": {"maximum": 57}}}},
+        {"if": {"properties": {"category": {"enum": ["sleeves", "tail"]}}}, "then": {"properties": {"target_id": {"maximum": 93}}}},
+        {"if": {"properties": {"category": {"const": "pants"}}}, "then": {"properties": {"target_id": {"maximum": 38}}}},
+        {"if": {"properties": {"category": {"const": "socks"}}}, "then": {"properties": {"target_id": {"maximum": 127}}}},
+        {"if": {"properties": {"category": {"const": "shoes"}}}, "then": {"properties": {"target_id": {"maximum": 88}}}},
+        {"if": {"properties": {"category": {"enum": ["skirt", "scarf"]}}}, "then": {"properties": {"target_id": {"maximum": 117}}}},
+        {"if": {"properties": {"category": {"const": "gloves"}}}, "then": {"properties": {"target_id": {"maximum": 18}}}},
+        {"if": {"properties": {"category": {"enum": ["cape", "wings"]}}}, "then": {"properties": {"target_id": {"maximum": 60}}}},
+        {"if": {"properties": {"category": {"enum": ["prop_right", "prop_left"]}}}, "then": {"properties": {"target_id": {"maximum": 288}}}},
+        {"if": {"properties": {"category": {"const": "shield"}}}, "then": {"properties": {"target_id": {"maximum": 41}}}},
+        {"if": {"properties": {"category": {"const": "pet"}}}, "then": {"properties": {"target_id": {"maximum": 238}}}}
+      ]
+    }
+  }
+}

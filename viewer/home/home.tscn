@@ -1,0 +1,522 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://home/home.gd" id="1"]
+[ext_resource type="PackedScene" path="res://common/editor_stage.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://hub/back_button.tscn" id="3"]
+[ext_resource type="Script" path="res://home/home_plane.gd" id="4"]
+[ext_resource type="PackedScene" path="res://home/news_headline.tscn" id="5"]
+[ext_resource type="Script" path="res://home/options_art.gd" id="6"]
+[ext_resource type="Script" path="res://minigames/arcade_menu.gd" id="7"]
+
+[node name="Home" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Stage" parent="." node_paths=PackedStringArray("bottom_bar") instance=ExtResource("2")]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+bottom_bar = NodePath("../NavBar")
+
+[node name="Plane" type="Control" parent="."]
+visible = false
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="Heading" type="Label" parent="Plane"]
+theme_type_variation = &"TitleLabel"
+offset_left = 574.94693
+offset_top = 11.830525
+scale = Vector2(0.89499, 0.89499)
+theme_override_constants/outline_size = 3
+text = "Customization"
+z_index = 4
+
+[node name="Restore" type="Button" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+flat = true
+accessibility_name = "Show interface"
+z_index = 12
+
+[node name="TopBar" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_right = 0.60
+anchor_bottom = 0.125
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="TopBar"]
+theme_type_variation = &"UserLabel"
+unique_name_in_owner = true
+anchor_left = 0.28
+anchor_right = 0.54
+anchor_top = 0.44
+anchor_bottom = 0.87
+theme_override_font_sizes/font_size = 18
+text = "Home"
+text_overrun_behavior = 3
+max_lines_visible = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EconomyText" type="Label" parent="TopBar"]
+theme_type_variation = &"CounterLabel"
+unique_name_in_owner = true
+anchor_left = 0.56
+anchor_right = 1.0
+anchor_bottom = 0.82
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+theme_override_constants/outline_size = 3
+vertical_alignment = 1
+
+[node name="ProfileFallback" type="Button" parent="TopBar"]
+unique_name_in_owner = true
+anchor_left = 0.01
+anchor_right = 0.27
+anchor_top = 0.12
+anchor_bottom = 0.68
+text = "Player profile"
+
+[node name="EconomyBar" type="ProgressBar" parent="TopBar"]
+unique_name_in_owner = true
+anchor_left = 0.56
+anchor_right = 0.95
+anchor_top = 0.83
+anchor_bottom = 0.9
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="SlotRack" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_left = 0.005
+anchor_right = 0.175
+anchor_top = 0.17
+anchor_bottom = 0.82
+mouse_filter = 2
+
+[node name="Slots" type="GridContainer" parent="SlotRack"]
+unique_name_in_owner = true
+anchor_left = 0.014
+anchor_right = 0.985
+anchor_top = 0.008
+anchor_bottom = 0.996
+columns = 2
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 1
+
+[node name="NewsFallback" type="HBoxContainer" parent="."]
+anchor_left = 0.62
+anchor_top = 0.02
+anchor_right = 0.98
+anchor_bottom = 0.12
+mouse_filter = 2
+
+[node name="Headline" parent="NewsFallback" instance=ExtResource("5")]
+size_flags_horizontal = 3
+
+[node name="Next" type="Button" parent="NewsFallback"]
+custom_minimum_size = Vector2(42, 0)
+text = "›"
+
+[node name="Banner" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.34
+anchor_bottom = 0.34
+offset_left = -190.0
+offset_right = 190.0
+
+[node name="FirstChoose" type="Button" parent="Banner"]
+unique_name_in_owner = true
+text = "Select Folder"
+
+[node name="Hint" type="Label" parent="Banner"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ExtraFallback" type="Button" parent="Banner"]
+unique_name_in_owner = true
+text = "Extra slots"
+
+[node name="Popovers" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="InfoPanel" type="PanelContainer" parent="Popovers"]
+theme_type_variation = &"SurfacePanel"
+unique_name_in_owner = true
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_right = 185.0
+grow_vertical = 2
+
+[node name="Fields" type="VBoxContainer" parent="Popovers/InfoPanel"]
+
+[node name="InfoTitle" type="Label" parent="Popovers/InfoPanel/Fields"]
+theme_type_variation = &"TitleLabel"
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 19
+
+[node name="InfoMessage" type="Label" parent="Popovers/InfoPanel/Fields"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="InfoClose" type="Button" parent="Popovers/InfoPanel/Fields"]
+unique_name_in_owner = true
+text = "Close"
+
+[node name="ScenePanel" type="PanelContainer" parent="Popovers"]
+theme_type_variation = &"SurfacePanel"
+mouse_filter = 0
+unique_name_in_owner = true
+visible = false
+anchor_left = 0.175
+anchor_right = 0.175
+anchor_top = 0.875
+anchor_bottom = 0.875
+offset_left = 12.0
+offset_right = 236.0
+offset_bottom = -10.0
+offset_top = -10.0
+grow_vertical = 0
+
+[node name="Fields" type="VBoxContainer" parent="Popovers/ScenePanel"]
+
+[node name="BgLabel" type="Label" parent="Popovers/ScenePanel/Fields"]
+text = "Background"
+
+[node name="Background" type="OptionButton" parent="Popovers/ScenePanel/Fields"]
+unique_name_in_owner = true
+
+[node name="FgLabel" type="Label" parent="Popovers/ScenePanel/Fields"]
+text = "Foreground"
+
+[node name="Foreground" type="OptionButton" parent="Popovers/ScenePanel/Fields"]
+unique_name_in_owner = true
+
+[node name="GamePanel" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+clip_contents = true
+z_index = 32
+script = ExtResource("7")
+
+[node name="Plane" type="Control" parent="GamePanel"]
+offset_right = 900.0
+offset_bottom = 500.0
+mouse_filter = 2
+
+[node name="Menu" type="Control" parent="GamePanel/Plane"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Games" type="Control" parent="GamePanel/Plane/Menu"]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Shop" type="Control" parent="GamePanel/Plane"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="SlotPanel" type="PanelContainer" parent="Popovers"]
+theme_type_variation = &"SurfacePanel"
+visible = false
+anchor_left = 0.58
+anchor_top = 0.2
+offset_right = 260.0
+anchor_right = 0.58
+anchor_bottom = 0.2
+
+[node name="Fields" type="VBoxContainer" parent="Popovers/SlotPanel"]
+
+[node name="Label" type="Label" parent="Popovers/SlotPanel/Fields"]
+text = "Manage slots"
+
+[node name="Pick" type="OptionButton" parent="Popovers/SlotPanel/Fields"]
+
+[node name="Activate" type="Button" parent="Popovers/SlotPanel/Fields"]
+text = "Use this slot"
+
+[node name="Copy" type="Button" parent="Popovers/SlotPanel/Fields"]
+text = "Copy the active slot here…"
+
+[node name="ReservePick" type="OptionButton" parent="Popovers/SlotPanel/Fields"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+
+[node name="ReserveSwap" type="Button" parent="Popovers/SlotPanel/Fields"]
+unique_name_in_owner = true
+text = "Swap with reserve"
+
+[node name="Close" type="Button" parent="Popovers/SlotPanel/Fields"]
+text = "Close"
+
+[node name="ConfirmCopy" type="ConfirmationDialog" parent="."]
+title = "Copy slot"
+
+[node name="OptionsPanel" type="Control" parent="Popovers"]
+unique_name_in_owner = true
+texture_filter = 2
+visible = false
+mouse_filter = 0
+clip_contents = true
+
+[node name="Base" type="Panel" parent="Popovers/OptionsPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Art" type="Control" parent="Popovers/OptionsPanel"]
+mouse_filter = 2
+script = ExtResource("6")
+
+[node name="Settings" type="PanelContainer" parent="Popovers/OptionsPanel"]
+theme_type_variation = &"SurfacePanel"
+offset_left = 28.0
+offset_top = 40.0
+offset_right = 387.0
+
+[node name="Options" type="VBoxContainer" parent="Popovers/OptionsPanel/Settings"]
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Popovers/OptionsPanel/Settings/Options"]
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 22
+text = "Options"
+
+[node name="LanguageRow" type="HBoxContainer" parent="Popovers/OptionsPanel/Settings/Options"]
+
+[node name="LanguageLabel" type="Label" parent="Popovers/OptionsPanel/Settings/Options/LanguageRow"]
+text = "Language"
+
+[node name="Language" type="OptionButton" parent="Popovers/OptionsPanel/Settings/Options/LanguageRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+accessibility_name = "Language"
+
+[node name="FPSRow" type="HBoxContainer" parent="Popovers/OptionsPanel/Settings/Options"]
+
+[node name="Caption" type="Label" parent="Popovers/OptionsPanel/Settings/Options/FPSRow"]
+text = "FPS limit"
+
+[node name="FPSLimit" type="OptionButton" parent="Popovers/OptionsPanel/Settings/Options/FPSRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+accessibility_name = "FPS limit"
+
+[node name="Music" type="HBoxContainer" parent="Popovers/OptionsPanel/Settings/Options"]
+
+[node name="MuteBGM" type="CheckButton" parent="Popovers/OptionsPanel/Settings/Options/Music"]
+unique_name_in_owner = true
+
+[node name="BGM" type="HSlider" parent="Popovers/OptionsPanel/Settings/Options/Music"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(84, 0)
+accessibility_name = "Music volume"
+
+[node name="Effects" type="HBoxContainer" parent="Popovers/OptionsPanel/Settings/Options"]
+
+[node name="MuteSFX" type="CheckButton" parent="Popovers/OptionsPanel/Settings/Options/Effects"]
+unique_name_in_owner = true
+
+[node name="SFX" type="HSlider" parent="Popovers/OptionsPanel/Settings/Options/Effects"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(84, 0)
+accessibility_name = "Sound effects volume"
+
+[node name="AudioStatus" type="Label" parent="Popovers/OptionsPanel/Settings/Options"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="InterfaceStatus" type="Label" parent="Popovers/OptionsPanel/Settings/Options"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="PauseAnimation" type="CheckButton" parent="Popovers/OptionsPanel/Settings/Options"]
+unique_name_in_owner = true
+disabled = true
+text = "Pause animation"
+
+[node name="Library" type="PanelContainer" parent="Popovers/OptionsPanel"]
+theme_type_variation = &"SurfacePanel"
+offset_left = 407.0
+offset_top = 40.0
+offset_right = 835.0
+
+[node name="Fields" type="VBoxContainer" parent="Popovers/OptionsPanel/Library"]
+theme_override_constants/separation = 7
+
+[node name="Heading" type="Label" parent="Popovers/OptionsPanel/Library/Fields"]
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 22
+text = "Game Data"
+
+[node name="FolderPath" type="Label" parent="Popovers/OptionsPanel/Library/Fields"]
+unique_name_in_owner = true
+accessibility_name = "Game Data"
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="FolderRow" type="HBoxContainer" parent="Popovers/OptionsPanel/Library/Fields"]
+
+[node name="Choose" type="Button" parent="Popovers/OptionsPanel/Library/Fields/FolderRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Select Folder"
+
+[node name="Reload" type="Button" parent="Popovers/OptionsPanel/Library/Fields/FolderRow"]
+unique_name_in_owner = true
+text = "Reload"
+
+[node name="SaveRow" type="HBoxContainer" parent="Popovers/OptionsPanel/Library/Fields"]
+
+[node name="Clear" type="Button" parent="Popovers/OptionsPanel/Library/Fields/SaveRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Clear selection"
+
+[node name="Save" type="Button" parent="Popovers/OptionsPanel/Library/Fields/SaveRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Save slots"
+
+[node name="BundleStatus" type="Label" parent="Popovers/OptionsPanel/Library/Fields"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="SaveStatus" type="Label" parent="Popovers/OptionsPanel/Library/Fields"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+max_lines_visible = 1
+text_overrun_behavior = 3
+
+[node name="Routes" type="HBoxContainer" parent="Popovers/OptionsPanel"]
+offset_left = 28.0
+offset_right = 835.0
+offset_top = 355.0
+theme_override_constants/separation = 12
+
+[node name="BackToTitle" type="Button" parent="Popovers/OptionsPanel/Routes"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Back to title"
+
+[node name="Advanced" type="Button" parent="Popovers/OptionsPanel/Routes"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Advanced"
+
+[node name="BackToHub" parent="Popovers/OptionsPanel/Routes" instance=ExtResource("3")]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Hub and tools"
+
+[node name="OptionsClose" type="Button" parent="Popovers/OptionsPanel/Routes"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+text = "Close"
+
+[node name="ProfilerHint" type="Label" parent="Popovers/OptionsPanel"]
+offset_left = 28.0
+offset_top = 393.0
+theme_type_variation = &"BodyLabel"
+mouse_filter = 2
+text = "F5 profiler   |   F2 view   |   Shift+F2 corner"
+
+[node name="NavBar" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_top = 0.875
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Actions" type="HBoxContainer" parent="NavBar"]
+unique_name_in_owner = true
+anchor_left = 0.056
+anchor_right = 0.937
+anchor_bottom = 1.0
+theme_override_constants/separation = 0
+
+[node name="Customizer" type="Button" parent="NavBar/Actions"]
+unique_name_in_owner = true
+text = "Edit"
+
+[node name="Scenery" type="Button" parent="NavBar/Actions"]
+unique_name_in_owner = true
+text = "Studio"
+
+[node name="Gacha" type="Button" parent="NavBar/Actions"]
+unique_name_in_owner = true
+text = "Gacha"
+
+[node name="Units" type="Button" parent="NavBar/Actions"]
+unique_name_in_owner = true
+text = "Slots"
+
+[node name="Combat" type="Button" parent="NavBar/Actions"]
+unique_name_in_owner = true
+text = "Battle"
+
+[node name="Minigames" type="Button" parent="NavBar/Actions"]
+unique_name_in_owner = true
+text = "Mini Games"
+
+[node name="Options" type="Button" parent="NavBar/Actions"]
+unique_name_in_owner = true
+text = "Options"
+
+[node name="Toast" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchor_left = 0.2
+anchor_right = 0.8
+anchor_top = 0.81
+anchor_bottom = 0.87
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="ToastTimer" type="Timer" parent="."]
+one_shot = true
+wait_time = 2.0
+
+[node name="Folder" type="FileDialog" parent="."]
+title = "Select the game data folder"
+file_mode = 2
+access = 2
+use_native_dialog = true

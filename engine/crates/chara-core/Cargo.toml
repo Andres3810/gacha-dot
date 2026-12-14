@@ -1,0 +1,7 @@
+[package]
+name = "chara-core"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+repository.workspace = true
+publish = false

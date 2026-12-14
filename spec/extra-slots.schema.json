@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plantillas iniciales de reserva v1 (no es un guardado)",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "source_swf_sha256", "names", "template_tail"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_swf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"},
+    "names": {
+      "type": "array", "minItems": 90, "maxItems": 90, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "pattern": "^[^|¦]+(?![\\s\\S])"}
+    },
+    "template_tail": {
+      "type": "string",
+      "description": "Campos 1–444 del código offline: 9 textos, 269 enteros decimales int32 y 166 RGB de seis dígitos sin prefijo.",
+      "pattern": "^(?:[^|¦]*\\|){9}(?:(?:0|-?[1-9][0-9]{0,9})\\|){269}(?:[a-fA-F0-9]{6}\\|){165}[a-fA-F0-9]{6}(?![\\s\\S])"
+    }
+  }
+}

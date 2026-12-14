@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Datos locales de combate v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "source_swf_sha256", "story", "training", "shadow", "units", "tower", "arenas", "rewards", "enemies"],
+  "properties": {
+    "tower": {"type":"object","additionalProperties":false,"required":["routes","floors","gates"],"properties":{
+      "routes":{"$ref":"#/$defs/idMap","minProperties":6,"maxProperties":6,"additionalProperties":{"type":"object","additionalProperties":false,"required":["normal","high"],"properties":{"normal":{"$ref":"#/$defs/bankRanges"},"high":{"$ref":"#/$defs/bankRanges"}}}},
+      "floors":{"$ref":"#/$defs/idMap","minProperties":20,"maxProperties":20,"additionalProperties":{"$ref":"#/$defs/towerCard","unevaluatedProperties":false}},
+      "gates":{"$ref":"#/$defs/idMap","required":["101","102"],"maxProperties":2,"additionalProperties":{"$ref":"#/$defs/towerCard","unevaluatedProperties":false,"required":["actions","increase","decrease"],"properties":{"actions":{"$ref":"#/$defs/actions"},"increase":{"$ref":"#/$defs/modifiers"},"decrease":{"$ref":"#/$defs/modifiers"}}}}
+    }},
+    "arenas": {"$ref":"#/$defs/modeMap","additionalProperties":{"$ref":"#/$defs/idMap","additionalProperties":{"type":"integer","minimum":1,"maximum":255}}},
+    "rewards": {"$ref":"#/$defs/modeMap","required":["clear_bonus_gems"],"properties":{
+      "clear_bonus_gems":{"type":"object","required":["story","tower","training","shadow","secret"],"maxProperties":5,"additionalProperties":{"$ref":"#/$defs/stat"}},
+      "story":{"$ref":"#/$defs/xpLootMap"},"gate":{"$ref":"#/$defs/xpLootMap"},"tower":{"$ref":"#/$defs/xpLootMap"},
+      "secret":{"$ref":"#/$defs/idMap","additionalProperties":{"$ref":"#/$defs/loot","unevaluatedProperties":false}},
+      "training":{"$ref":"#/$defs/idMap","additionalProperties":{"$ref":"#/$defs/loot","required":["level","xp"],"unevaluatedProperties":false,"properties":{"level":{"$ref":"#/$defs/stat"},"xp":{"$ref":"#/$defs/stat"}}}},
+      "shadow":{"$ref":"#/$defs/idMap","additionalProperties":{"type":"object","required":["easy","hard"],"maxProperties":2,"additionalProperties":{"type":"object","additionalProperties":false,"required":["level","xp","max_hp","atk","modifiers","first","repeat"],"properties":{
+        "level":{"$ref":"#/$defs/stat"},"xp":{"$ref":"#/$defs/stat"},"max_hp":{"$ref":"#/$defs/stat","minimum":1},"atk":{"$ref":"#/$defs/stat"},"modifiers":{"$ref":"#/$defs/modifiers"},"first":{"$ref":"#/$defs/loot","unevaluatedProperties":false},"repeat":{"$ref":"#/$defs/loot","unevaluatedProperties":false}
+      }}}}
+    },"additionalProperties":false},
+    "enemies":{"$ref":"#/$defs/idMap","additionalProperties":{"type":"object","additionalProperties":false,"required":["name","element","hp","atk","def","crit_rate","crit_factor","atk_pct"],"properties":{
+      "name":{"type":"string","minLength":1},"element":{"$ref":"#/$defs/element"},"portrait":{"$ref":"#/$defs/unitId"},"hp":{"$ref":"#/$defs/pair"},"atk":{"$ref":"#/$defs/pair"},"def":{"$ref":"#/$defs/stat"},"crit_rate":{"type":"number","minimum":0},"crit_factor":{"type":"number","minimum":0},"atk_pct":{"type":"number","minimum":0}
+    }}},
+    "schema_version": {"const": 1},
+    "source_swf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
+    "story": {
+      "type": "object", "minProperties": 56,
+      "propertyNames": {"pattern": "^(?:[1-9]|1[0-9]|2[0-8]|3[1-9]|4[0-9]|5[0-8])(?![\\s\\S])"},
+      "additionalProperties": {
+        "type": "object", "required": ["level", "xp", "waves"], "additionalProperties": false,
+        "properties": {
+          "level": {"type": "integer", "minimum": 1, "maximum": 40},
+          "xp": {"type": "integer", "minimum": 10, "maximum": 100},
+          "background": {"type": "integer", "minimum": 1, "maximum": 255},
+          "waves": {"type": "array", "minItems": 1, "maxItems": 3, "items": {
+            "type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "integer", "minimum": 0, "maximum": 62}
+          }}
+        }
+      }
+    },
+    "training": {
+      "type": "object", "minProperties": 15, "propertyNames": {"pattern": "^(?:[1-9]|1[0-5])(?![\\s\\S])"},
+      "additionalProperties": {
+        "type": "object", "minProperties": 1, "propertyNames": {"enum": ["1", "2", "3"]},
+        "additionalProperties": {"$ref":"#/$defs/recipe","items":{"if":{"type":"integer"},"then":{"maximum":51}}}
+      }
+    },
+    "shadow": {
+      "type": "object", "minProperties": 9, "propertyNames": {"enum": ["1", "2", "3", "8", "9", "15", "16", "22", "23"]},
+      "additionalProperties": {
+        "type": "object", "required": ["name", "element", "portrait", "actions", "increase", "decrease"], "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1}, "element": {"$ref": "#/$defs/element"}, "portrait": {"$ref": "#/$defs/unitId"},
+          "actions": {"$ref":"#/$defs/actions"},
+          "increase": {"$ref": "#/$defs/modifiers"}, "decrease": {"$ref": "#/$defs/modifiers"}
+        }
+      }
+    },
+    "units": {"type": "array", "minItems": 277, "maxItems": 277, "items": {
+      "type": "object", "required": ["id", "label", "element", "active", "passive", "hp", "atk", "def"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/unitId"}, "label": {"type": "string", "minLength": 1}, "element": {"$ref": "#/$defs/element"},
+        "active": {"type": "integer", "minimum": 1, "maximum": 24}, "passive": {"type": "integer", "minimum": 1, "maximum": 6},
+        "hp": {"$ref": "#/$defs/stat", "minimum": 1}, "atk": {"$ref": "#/$defs/stat"}, "def": {"$ref": "#/$defs/stat"}
+      }
+    }}
+  },
+  "$defs": {
+    "actions":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"integer","enum":[1,2,3]}},
+    "idMap":{"type":"object","minProperties":1,"propertyNames":{"pattern":"^[1-9][0-9]*(?![\\s\\S])"}},
+    "modeMap":{"type":"object","required":["story","tower","gate","training","shadow","secret"]},
+    "pair":{"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/stat"}},
+    "bankRanges":{"type":"array","minItems":5,"maxItems":5,"items":{"$ref":"#/$defs/pair"}},
+    "recipe":{"type":"array","minItems":5,"maxItems":5,"items":{"oneOf":[{"type":"integer","minimum":0,"maximum":62},{"type":"object","additionalProperties":false,"required":["bank","suffix"],"properties":{"bank":{"enum":["normal","high","special","special_high"]},"suffix":{"type":"integer","minimum":1,"maximum":5}}}]}},
+    "towerCard":{"type":"object","required":["level","xp","waves"],"properties":{"level":{"$ref":"#/$defs/stat","minimum":1},"xp":{"$ref":"#/$defs/stat"},"waves":{"type":"array","minItems":1,"maxItems":3,"items":{"$ref":"#/$defs/recipe"}}}},
+    "loot":{"type":"object","required":["gem_chance","gold_chance","gold_base","chest_chances","chest_types"],"properties":{"gem_chance":{"$ref":"#/$defs/chance"},"gold_chance":{"$ref":"#/$defs/chance"},"gold_base":{"$ref":"#/$defs/stat"},"chest_chances":{"type":"array","minItems":3,"maxItems":3,"items":{"$ref":"#/$defs/chance"}},"chest_types":{"type":"array","minItems":3,"maxItems":3,"items":{"$ref":"#/$defs/stat"}}}},
+    "chance":{"type":"integer","minimum":0,"maximum":100},
+    "xpLootMap":{"$ref":"#/$defs/idMap","additionalProperties":{"$ref":"#/$defs/loot","unevaluatedProperties":false,"required":["xp"],"properties":{"xp":{"$ref":"#/$defs/stat"}}}},
+    "element": {"type": "integer", "minimum": 1, "maximum": 8}, "unitId": {"type": "integer", "minimum": 1, "maximum": 277},
+    "stat": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "modifiers": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number", "minimum": 0}}
+  }
+}

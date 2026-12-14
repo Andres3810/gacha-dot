@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifiesto local de partes seleccionables del personaje",
+  "description": "Formato nuevo del extractor. Una entrada por selector, ID positivo, ruta logica y timeline de origen efectiva. Un mismo selector puede aplicarse a varias piezas. No contiene el arte.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "swfSha256", "assets"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "swfSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}}
+  },
+  "$defs": {
+    "frameOrId": {"type": "integer", "minimum": 1, "maximum": 65535},
+    "text": {"type": "string", "minLength": 1},
+    "sourceSymbol": {
+      "type": "object", "additionalProperties": false,
+      "required": ["symbolId", "className", "frame"],
+      "properties": {
+        "symbolId": {"$ref": "#/$defs/frameOrId"},
+        "className": {"type": ["string", "null"], "minLength": 1},
+        "frame": {"$ref": "#/$defs/frameOrId"}
+      }
+    },
+    "channel": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "colorKey", "outlineToggle"],
+      "properties": {
+        "path": {"description": "Nombres de instancia desde la pieza; [] designa la pieza misma.", "type": "array", "items": {"$ref": "#/$defs/text"}},
+        "colorKey": {"description": "Prefijo de la clave AS3 del RGB, literal y sin el numero de slot.", "$ref": "#/$defs/text"},
+        "outlineToggle": {"description": "Esta ruta recibe directamente la escritura de displayoutline, no mera herencia de visible.", "type": "boolean"}
+      }
+    },
+    "asset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "category", "sourceSymbol", "layer", "pivot", "tintChannels"],
+      "properties": {
+        "id": {"description": "Valor positivo del selector de la categoria; NO es el CharacterID del diccionario SWF.", "$ref": "#/$defs/frameOrId"},
+        "category": {"description": "Nombre exacto del selector de la tabla de rutas (sin sufijo de slot).", "$ref": "#/$defs/text"},
+        "sourceSymbol": {"$ref": "#/$defs/sourceSymbol"},
+        "layer": {"description": "Ruta literal desde el actor externo, sin abreviaturas, hasta el clip seleccionado.", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+        "pivot": {
+          "description": "Origen de registro en pixeles relativos a la esquina superior izquierda del recorte local a 1:1 (antes de colocar). Puede caer fuera del recorte. null solo para frame comprobadamente sin geometria.",
+          "oneOf": [
+            {"type": "null"},
+            {"type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}}}
+          ]
+        },
+        "tintChannels": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/channel"}}
+      }
+    }
+  }
+}

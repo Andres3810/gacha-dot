@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema", "title":"SWF text inventory v1",
+  "type":"object", "additionalProperties":false, "required":["schema_version","source_swf_sha256","tag_counts","texts"],
+  "properties":{
+    "schema_version":{"const":1}, "source_swf_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$","maxLength":64},
+    "tag_counts":{"type":"object","required":["DefineText","DefineText2","DefineEditText"],"maxProperties":3,"additionalProperties":{"type":"integer","minimum":0,"maximum":65535}},
+    "texts":{"type":"array","items":{"$ref":"#/$defs/row"}}
+  },
+  "$defs":{
+    "font":{"type":["integer","null"],"minimum":1,"maximum":65535},"height":{"type":["number","null"],"minimum":0,"maximum":3276.75},
+    "color":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"integer","minimum":0,"maximum":255}},
+    "run":{"type":"object","additionalProperties":false,"required":["font_id","font_height","color","x_offset","y_offset","text","glyphs"],"properties":{
+      "font_id":{"$ref":"#/$defs/font"},"font_height":{"$ref":"#/$defs/height"},"color":{"$ref":"#/$defs/color"},"x_offset":{"type":"number"},"y_offset":{"type":"number"},"text":{"type":"string"},
+      "glyphs":{"type":"array","items":{"type":"array","minItems":2,"maxItems":2,"prefixItems":[{"type":"integer","minimum":0,"maximum":65535},{"type":"number"}]}}
+    }},
+    "row":{"type":"object","unevaluatedProperties":false,"required":["id","tag","bounds"],"properties":{
+      "id":{"type":"integer","minimum":1,"maximum":65535},"tag":{"enum":["DefineText","DefineText2","DefineEditText"]},"bounds":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"number"}}
+    },"if":{"properties":{"tag":{"const":"DefineEditText"}}},"then":{
+      "required":["font_id","font_height","color","align","left_margin","right_margin","indent","leading","initial_text","variable_name","word_wrap","multiline","read_only","html"],"properties":{
+        "font_id":{"$ref":"#/$defs/font"},"font_height":{"$ref":"#/$defs/height"},"color":{"anyOf":[{"$ref":"#/$defs/color"},{"type":"null"}]},"align":{"enum":["left","right","center","justify"]},
+        "left_margin":{"type":"number"},"right_margin":{"type":"number"},"indent":{"type":"number"},"leading":{"type":"number"},"initial_text":{"type":["string","null"]},"variable_name":{"type":"string"},
+        "word_wrap":{"type":"boolean"},"multiline":{"type":"boolean"},"read_only":{"type":"boolean"},"html":{"type":"boolean"}
+      }      },"else":{"required":["text_matrix","runs"],"properties":{"text_matrix":{"type":"array","minItems":6,"maxItems":6,"items":{"type":"number"}},"runs":{"type":"array","items":{"$ref":"#/$defs/run"}},"diagnostic":{"enum":["unmapped_glyph","inverted_bounds"]}}}}
+  }
+}

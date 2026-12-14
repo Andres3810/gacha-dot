@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/memory_match.gd" id="1"]
+[ext_resource type="PackedScene" path="res://hub/back_button.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://common/game_backdrop.tscn" id="3"]
+
+[node name="MemoryMatch" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1")
+
+[node name="Backdrop" parent="." instance=ExtResource("3")]
+
+[node name="Column" type="VBoxContainer" parent="."]
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Column"]
+theme_type_variation = &"TitleLabel"
+text = "Memory Match"
+theme_override_font_sizes/font_size = 32
+
+[node name="Rules" type="Label" parent="Column"]
+theme_type_variation = &"BodyLabel"
+text = "Memorize the faces and find the pairs. A wrong guess costs time; only the clock takes lives."
+autowrap_mode = 3
+
+[node name="Controls" type="HFlowContainer" parent="Column"]
+
+[node name="Difficulty" type="OptionButton" parent="Column/Controls"]
+unique_name_in_owner = true
+
+[node name="Start" type="Button" parent="Column/Controls"]
+unique_name_in_owner = true
+text = "Start"
+
+[node name="Finish" type="Button" parent="Column/Controls"]
+unique_name_in_owner = true
+text = "End game"
+
+[node name="Confirm" type="HBoxContainer" parent="Column/Controls"]
+unique_name_in_owner = true
+
+[node name="Question" type="Label" parent="Column/Controls/Confirm"]
+theme_type_variation = &"BodyLabel"
+text = "End the game now? The clock keeps running."
+
+[node name="Yes" type="Button" parent="Column/Controls/Confirm"]
+unique_name_in_owner = true
+text = "Yes, end it"
+
+[node name="No" type="Button" parent="Column/Controls/Confirm"]
+unique_name_in_owner = true
+text = "Keep playing"
+
+[node name="BackToHub" parent="Column/Controls" instance=ExtResource("2")]
+unique_name_in_owner = true
+
+[node name="HUD" type="Label" parent="Column"]
+theme_type_variation = &"CounterLabel"
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Center" type="CenterContainer" parent="Column"]
+size_flags_vertical = 3
+
+[node name="Board" type="Control" parent="Column/Center"]
+unique_name_in_owner = true
+
+[node name="Wallet" type="Label" parent="Column"]
+theme_type_variation = &"CounterLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Assets" type="Label" parent="Column"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Summary" type="Label" parent="Column"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+
+[node name="Navigation" type="HBoxContainer" parent="Column"]
+unique_name_in_owner = true
+
+[node name="Retry" type="Button" parent="Column/Navigation"]
+unique_name_in_owner = true
+text = "Retry"
+
+[node name="Home" type="Button" parent="Column/Navigation"]
+unique_name_in_owner = true
+text = "Back to start"

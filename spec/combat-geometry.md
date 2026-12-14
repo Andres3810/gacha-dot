@@ -1,0 +1,9 @@
+# Battle viewer geometry
+
+The viewer centers a 900 x 500 logical stage and scales both axes equally. At 1180 x 760 its top edge is at `y = 52,22`; at 1280 x 720 it is at `y = 4,44`. The letterbox bars do not accept input. The adjustments below apply to the viewer, not to the original SWF matrices.
+
+- **Story:** The hit areas for discs 6 and 7 overlapped by roughly 8.15 x 5.25 units. The plate, hit area and marker for disc 6 move together. The left edge of the hit area for disc 1 is no longer clipped.
+- **Battle:** The menu hit area started at (-1.52, -1.22), and the Auto hit area extended about 17 units below its plate. The four top controls now use their visible plates. Occupied cards, their footers and their hit areas use the same transform. Empty slots neither draw a footer nor accept clicks.
+- **Results:** The tilted portrait extended past both edges of its column; the result plate starts at `x = 262,25`. The viewer fits the entire group before clipping its viewport. The XP field fits between the account bar and the portraits. Each level-up indicator overlays its card rather than occupying a separate hit area. Hit testing uses polygons for tilted buttons, not axis-aligned rectangles.
+
+**Reproduction:** Run `res://tests/combat_plane.gd` with `--external-bundle` pointing to the extended bundle. To save PNGs, set `--capture-dir` to a directory under a private `APPDATA`. The test requires `combat_data`, selects Story 1 through its hit areas and checks both wave identifiers. The DJ fixture starts with 99 XP and five units; actual settlement raises the level to 2. The test covers selection, details, waves 1/2 and 2/2, victory and defeat in EN and ES at both resolutions. It excludes backgrounds with intentional bleed from control bounds. No screenshots are included, and the test does not establish AIR rendering parity.

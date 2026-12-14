@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Slots iniciales de guardado local v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "source_swf_sha256", "slots"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_swf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
+    "slots": {
+      "description": "Orden de slot 1 a 10. Sin cabecera de perfil, metadatos de sesión ni código de pegado.",
+      "type": "array", "minItems": 10, "maxItems": 10,
+      "items": {
+        "type": "string",
+        "description": "10 textos sin delimitadores, 269 enteros decimales canónicos con signo (comprobar int32), 166 RGB locales. El token 20 conserva el orden de cabeza inicial.",
+        "pattern": "^(?:[^|¦]*\\|){10}(?:(?:0|-?[1-9][0-9]{0,9})\\|){10}1\\|(?:(?:0|-?[1-9][0-9]{0,9})\\|){258}(?:0x[0-9A-Fa-f]{6}\\|){165}0x[0-9A-Fa-f]{6}(?![\\s\\S])"
+      }
+    }
+  }
+}

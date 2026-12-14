@@ -1,0 +1,261 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://customizer/customizer.gd" id="1"]
+[ext_resource type="PackedScene" path="res://common/editor_stage.tscn" id="2"]
+[ext_resource type="Script" path="res://customizer/editor_plane.gd" id="3"]
+
+[node name="Customizer" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.051, 0.063, 0.149, 1)
+mouse_filter = 2
+
+[node name="Stage" parent="." instance=ExtResource("2")]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Plane" type="Control" parent="."]
+visible = false
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="Page" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_right = -12.0
+offset_top = 10.0
+offset_bottom = -10.0
+mouse_filter = 2
+
+[node name="ReturnPanel" type="Button" parent="Page"]
+visible = false
+text = "Back to the editor"
+
+[node name="Toolbar" type="HFlowContainer" parent="Page"]
+unique_name_in_owner = true
+
+[node name="Title" type="Label" parent="Page/Toolbar"]
+theme_type_variation = &"TitleLabel"
+text = "Character editor"
+theme_override_font_sizes/font_size = 24
+theme_override_constants/outline_size = 4
+
+[node name="BackHome" type="Button" parent="Page/Toolbar"]
+unique_name_in_owner = true
+text = "Back to Home"
+
+[node name="BackToHub" type="Button" parent="Page/Toolbar"]
+unique_name_in_owner = true
+text = "Back to Hub"
+
+[node name="Choose" type="Button" parent="Page/Toolbar"]
+unique_name_in_owner = true
+text = "Select Folder"
+
+[node name="Save" type="Button" parent="Page/Toolbar"]
+unique_name_in_owner = true
+text = "Save"
+
+[node name="Scenery" type="CheckButton" parent="Page/Toolbar"]
+unique_name_in_owner = true
+text = "Scene"
+button_pressed = true
+theme_override_constants/outline_size = 3
+
+[node name="ProfileFallback" type="Button" parent="Page/Toolbar"]
+unique_name_in_owner = true
+text = "View profile"
+
+[node name="PauseAnimation" type="CheckButton" parent="Page/Toolbar"]
+unique_name_in_owner = true
+disabled = true
+text = "Pause animation"
+theme_override_constants/outline_size = 3
+
+[node name="BundleStatus" type="Label" parent="Page"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+theme_override_constants/outline_size = 3
+
+[node name="Body" type="HBoxContainer" parent="Page"]
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="SlotRack" type="Control" parent="Page/Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 425)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Slots" type="GridContainer" parent="Page/Body/SlotRack"]
+unique_name_in_owner = true
+anchor_left = 0.014
+anchor_top = 0.008
+anchor_right = 0.985
+anchor_bottom = 0.996
+columns = 2
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 1
+
+[node name="Preview" type="Control" parent="Page/Body"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Panels" type="TabContainer" parent="Page/Body"]
+theme_type_variation = &"SurfaceTabs"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(528, 0)
+size_flags_horizontal = 3
+
+[node name="Campos" type="Control" parent="Page/Body/Panels"]
+unique_name_in_owner = true
+
+[node name="Surface" type="Panel" parent="Page/Body/Panels/Campos"]
+theme_type_variation = &"FillPanel"
+anchor_left = 0.012
+anchor_top = 0.17
+anchor_right = 0.988
+anchor_bottom = 0.961
+mouse_filter = 2
+
+[node name="Controls" type="VBoxContainer" parent="Page/Body/Panels/Campos"]
+anchor_left = 0.03
+anchor_top = 0.17
+anchor_right = 0.97
+anchor_bottom = 0.961
+offset_top = 8.0
+offset_bottom = -8.0
+
+[node name="Search" type="LineEdit" parent="Page/Body/Panels/Campos/Controls"]
+unique_name_in_owner = true
+placeholder_text = "Search"
+clear_button_enabled = true
+
+[node name="Categories" type="TabBar" parent="Page/Body/Panels/Campos/Controls"]
+unique_name_in_owner = true
+clip_tabs = true
+tab_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_constants/h_separation = 2
+
+[node name="Fields" type="ItemList" parent="Page/Body/Panels/Campos/Controls"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 94)
+
+[node name="Selected" type="Label" parent="Page/Body/Panels/Campos/Controls"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="TextValue" type="TextEdit" parent="Page/Body/Panels/Campos/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+wrap_mode = 1
+
+[node name="Numbers" type="HBoxContainer" parent="Page/Body/Panels/Campos/Controls"]
+unique_name_in_owner = true
+
+[node name="Previous" type="Button" parent="Page/Body/Panels/Campos/Controls/Numbers"]
+unique_name_in_owner = true
+text = "Previous"
+
+[node name="Number" type="SpinBox" parent="Page/Body/Panels/Campos/Controls/Numbers"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="Next" type="Button" parent="Page/Body/Panels/Campos/Controls/Numbers"]
+unique_name_in_owner = true
+text = "Next"
+
+[node name="Flag" type="CheckBox" parent="Page/Body/Panels/Campos/Controls"]
+unique_name_in_owner = true
+text = "Visible"
+
+[node name="PaletteLabel" type="Label" parent="Page/Body/Panels/Campos/Controls"]
+unique_name_in_owner = true
+
+[node name="ColorPreview" type="ColorRect" parent="Page/Body/Panels/Campos/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+mouse_filter = 2
+
+[node name="PaletteScroll" type="ScrollContainer" parent="Page/Body/Panels/Campos/Controls"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="PaletteFrame" type="Control" parent="Page/Body/Panels/Campos/Controls/PaletteScroll"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 390)
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Palette" type="GridContainer" parent="Page/Body/Panels/Campos/Controls/PaletteScroll/PaletteFrame"]
+unique_name_in_owner = true
+anchor_left = 0.007
+anchor_top = 0.095
+anchor_right = 0.992
+anchor_bottom = 0.985
+columns = 21
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+
+[node name="Codigo" type="VBoxContainer" parent="Page/Body/Panels"]
+
+[node name="ExportLabel" type="Label" parent="Page/Body/Panels/Codigo"]
+text = "Offline code"
+
+[node name="ExportText" type="TextEdit" parent="Page/Body/Panels/Codigo"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+editable = false
+wrap_mode = 1
+
+[node name="Copy" type="Button" parent="Page/Body/Panels/Codigo"]
+unique_name_in_owner = true
+text = "Copy"
+
+[node name="ImportText" type="TextEdit" parent="Page/Body/Panels/Codigo"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+wrap_mode = 1
+placeholder_text = "Paste code"
+
+[node name="Choices" type="HFlowContainer" parent="Page/Body/Panels/Codigo"]
+
+[node name="Mode" type="OptionButton" parent="Page/Body/Panels/Codigo/Choices"]
+unique_name_in_owner = true
+
+[node name="Mask" type="OptionButton" parent="Page/Body/Panels/Codigo/Choices"]
+unique_name_in_owner = true
+
+[node name="Paste" type="Button" parent="Page/Body/Panels/Codigo/Choices"]
+unique_name_in_owner = true
+text = "Paste"
+
+[node name="Apply" type="Button" parent="Page/Body/Panels/Codigo/Choices"]
+unique_name_in_owner = true
+text = "Import"
+
+[node name="SaveStatus" type="Label" parent="Page"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Folder" type="FileDialog" parent="."]
+title = "Select the game data folder"
+file_mode = 2
+access = 2
+use_native_dialog = true

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/draw_list_view.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://hub/back_button.tscn" id="3"]
+
+[node name="Viewer" type="HBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 0
+script = ExtResource("1")
+
+[node name="Sidebar" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(365, 0)
+
+[node name="Scroll" type="ScrollContainer" parent="Sidebar"]
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Sidebar/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 12
+
+[node name="Panel" type="VBoxContainer" parent="Sidebar/Scroll/Margin"]
+unique_name_in_owner = true
+theme_override_constants/separation = 6
+
+[node name="BackToHub" parent="Sidebar/Scroll/Margin/Panel" instance=ExtResource("3")]
+unique_name_in_owner = true
+
+[node name="Stage" parent="." instance=ExtResource("2")]
+inspector = true
+mouse_filter = 0
+focus_mode = 1
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2

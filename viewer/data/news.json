@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1",
+    "date": "2026-12-09",
+    "en": {
+      "tag": "First new",
+      "title": "Welcome to Gacha Dot",
+      "summary": "Thank you for choosing Gacha Dot ",
+      "body": "Hello, I'm Andre, main project designer and developer of Gacha Dot. I hope you enjoy using it as much as I enjoyed making it. If you have any questions or feedback, please reach out to me on Discord @andreefrby or email me at afby@proton.me. \n\nGacha Dot is a free and open-source project, and I welcome contributions from the community. If you're interested in contributing, please check out the GitHub repository at https://github.com/Andres3810/gacha-dot and well, enjoy this beautiful experience :)"
+    },
+    "es": {
+      "tag": "Primeras noticias",
+      "title": "Bienvenido a Gacha Dot",
+      "summary": "Gracias por elegir Gacha Dot",
+      "body": "Hola, soy Andre, diseñador y desarrollador principal del proyecto Gacha Dot. Espero que disfrutes usándolo tanto como yo disfruté creándolo. Si tenés alguna pregunta o comentario, no dudes en contactarme en Discord @andreefrby o mandame un correo electrónico a afby@proton.me. \n\nGacha Dot es un proyecto gratuito y de código abierto, y doy la bienvenida a las contribuciones de la comunidad. Si estás interesado en contribuir, por favor revisá el repositorio de GitHub en https://github.com/Andres3810/gacha-dot y bueno, disfrutá de esta hermosa experiencia :)"
+    }
+  }
+]
