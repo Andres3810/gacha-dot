@@ -1,0 +1,67 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Gacha Dot"
+config/description="Proyecto independiente sin afiliación oficial."
+config/use_custom_user_dir=true
+config/quit_on_go_back.android=false
+config/custom_user_dir_name="gachadot"
+run/main_scene="res://title/title.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.051, 0.063, 0.149, 1)
+boot_splash/show_image=false
+
+[autoload]
+
+I18n="*res://common/i18n.gd"
+ViewerMods="*res://common/mod_manager.gd"
+ViewerFonts="*res://common/typography.gd"
+ViewerAudio="*res://common/audio_manager.gd"
+ViewerPointer="*res://common/pointer_overlay.gd"
+RenderProfiler="*res://common/render_profiler.gd"
+
+[display]
+
+window/size/viewport_width=1180
+window/size/viewport_height=760
+window/handheld/orientation.android=4
+window/handheld/orientation.ios=4
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch.android=true
+pointing/emulate_mouse_from_touch.ios=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/embedded_data/plugin.cfg")
+
+[rendering]
+
+environment/defaults/default_clear_color=Color(0.051, 0.063, 0.149, 1)
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+
+; Godot replaces (does not append to) its device list. Keep the 4.7.2 defaults
+; and route only the additional Intel PCI device away from the hanging WGL ICD.
+gl_compatibility/force_angle_on_devices=[
+{"vendor":"ATI","name":"Radeon 9"}, {"vendor":"ATI","name":"Radeon X"},
+{"vendor":"ATI","name":"Radeon HD 2"}, {"vendor":"ATI","name":"Radeon HD 3"}, {"vendor":"ATI","name":"Radeon HD 4"}, {"vendor":"ATI","name":"Radeon HD 5"}, {"vendor":"ATI","name":"Radeon HD 6"}, {"vendor":"ATI","name":"Radeon HD 7"}, {"vendor":"ATI","name":"Radeon HD 8"},
+{"vendor":"ATI","name":"Radeon(TM) R2 Graphics"}, {"vendor":"ATI","name":"Radeon(TM) R3 Graphics"}, {"vendor":"ATI","name":"Radeon(TM) R4 Graphics"}, {"vendor":"ATI","name":"Radeon(TM) R5 Graphics"}, {"vendor":"ATI","name":"Radeon(TM) R6 Graphics"}, {"vendor":"ATI","name":"Radeon(TM) R7 Graphics"}, {"vendor":"AMD","name":"Radeon(TM) R7 Graphics"}, {"vendor":"AMD","name":"Radeon(TM) R8 Graphics"},
+{"vendor":"ATI","name":"Radeon R5 Graphics"}, {"vendor":"ATI","name":"Radeon R6 Graphics"}, {"vendor":"ATI","name":"Radeon R7 Graphics"}, {"vendor":"AMD","name":"Radeon R7 Graphics"}, {"vendor":"AMD","name":"Radeon R8 Graphics"},
+{"vendor":"ATI","name":"Radeon R5 2"}, {"vendor":"ATI","name":"Radeon R7 2"}, {"vendor":"ATI","name":"Radeon R9 2"}, {"vendor":"ATI","name":"Radeon R5 M2"}, {"vendor":"ATI","name":"Radeon R7 M2"}, {"vendor":"ATI","name":"Radeon R9 M2"}, {"vendor":"ATI","name":"Radeon (TM) R9 Fury"},
+{"vendor":"ATI","name":"Radeon (TM) R5 3"}, {"vendor":"AMD","name":"Radeon (TM) R5 3"}, {"vendor":"ATI","name":"Radeon (TM) R7 3"}, {"vendor":"AMD","name":"Radeon (TM) R7 3"}, {"vendor":"ATI","name":"Radeon (TM) R9 3"}, {"vendor":"AMD","name":"Radeon (TM) R9 3"},
+{"vendor":"ATI","name":"Radeon (TM) R5 M3"}, {"vendor":"AMD","name":"Radeon (TM) R5 M3"}, {"vendor":"ATI","name":"Radeon (TM) R7 M3"}, {"vendor":"AMD","name":"Radeon (TM) R7 M3"}, {"vendor":"ATI","name":"Radeon (TM) R9 M3"}, {"vendor":"AMD","name":"Radeon (TM) R9 M3"},
+{"vendor":"Intel","name":"Intel(R) HD Graphics"}, {"vendor":"Intel","name":"Intel HD Graphics"}, {"vendor":"Intel","name":"Intel(R) Vallyview Graphics"}, {"vendor":"Intel","name":"Intel(R) Iris(TM) Graphics 5100"}, {"vendor":"Intel","name":"Intel(R) Iris(TM) Pro Graphics 5200"}, {"vendor":"Intel","name":"Intel(R) Iris(TM) Graphics 6100"}, {"vendor":"Intel","name":"Intel(R) Iris(TM) Pro Graphics 6200"}, {"vendor":"Intel","name":"Intel(R) Iris(TM) Pro Graphics P6300"}, {"vendor":"Intel","name":"Intel(R) Iris Graphics 540"}, {"vendor":"Intel","name":"Intel(R) Iris Plus Graphics 640"}, {"vendor":"Intel","name":"Intel(R) Iris Plus Graphics 650"}, {"vendor":"Intel","name":"Intel(R) Iris Pro Graphics 580"}, {"vendor":"Intel","name":"Intel(R) Iris Pro Graphics P580"},
+{"vendor":"0x8086","name":"0xa7ac"}]

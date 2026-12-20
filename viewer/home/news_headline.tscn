@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[node name="NewsHeadline" type="Button"]
+auto_translate_mode = 2
+clip_contents = true
+mouse_default_cursor_shape = 2
+
+[node name="Lines" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -8.0
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Lines"]
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+text_overrun_behavior = 3
+max_lines_visible = 1
+
+[node name="Date" type="Label" parent="Lines"]
+theme_type_variation = &"BodyLabel"
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text_overrun_behavior = 3
+max_lines_visible = 1

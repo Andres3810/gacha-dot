@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://hub/navigation.gd" id="1"]
+
+[node name="BackToHub" type="Button"]
+size_flags_horizontal = 0
+size_flags_vertical = 4
+flat = true
+text = "Back to Hub"
+accessibility_description = "Close this screen and go back to the Hub"
+script = ExtResource("1")

@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/usagi_vs_neko.gd" id="1"]
+[ext_resource type="PackedScene" path="res://hub/back_button.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://common/game_backdrop.tscn" id="3"]
+
+[node name="UsagiVsNeko" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("1")
+
+[node name="Backdrop" parent="." instance=ExtResource("3")]
+
+[node name="Column" type="VBoxContainer" parent="."]
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Column"]
+theme_type_variation = &"TitleLabel"
+text = "Usagi vs. Neko"
+theme_override_font_sizes/font_size = 26
+
+[node name="Options" type="HFlowContainer" parent="Column"]
+
+[node name="DifficultyLabel" type="Label" parent="Column/Options"]
+text = "Difficulty"
+
+[node name="Difficulty" type="OptionButton" parent="Column/Options"]
+unique_name_in_owner = true
+
+[node name="QualityLabel" type="Label" parent="Column/Options"]
+text = "Collision"
+
+[node name="Quality" type="OptionButton" parent="Column/Options"]
+unique_name_in_owner = true
+
+[node name="SeedLabel" type="Label" parent="Column/Options"]
+text = "Seed"
+
+[node name="Seed" type="LineEdit" parent="Column/Options"]
+unique_name_in_owner = true
+text = "472"
+custom_minimum_size = Vector2(135, 0)
+
+[node name="Start" type="Button" parent="Column/Options"]
+unique_name_in_owner = true
+text = "Start"
+
+[node name="Finish" type="Button" parent="Column/Options"]
+unique_name_in_owner = true
+text = "End game"
+
+[node name="Confirm" type="HBoxContainer" parent="Column/Options"]
+unique_name_in_owner = true
+
+[node name="Yes" type="Button" parent="Column/Options/Confirm"]
+unique_name_in_owner = true
+text = "Yes, end it"
+
+[node name="No" type="Button" parent="Column/Options/Confirm"]
+unique_name_in_owner = true
+text = "Keep playing"
+
+[node name="BackToHub" parent="Column/Options" instance=ExtResource("2")]
+unique_name_in_owner = true
+
+[node name="HUD" type="Label" parent="Column"]
+theme_type_variation = &"CounterLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Frame" type="AspectRatioContainer" parent="Column"]
+custom_minimum_size = Vector2(0, 160)
+size_flags_vertical = 3
+ratio = 1.8
+
+[node name="Stage" type="Control" parent="Column/Frame"]
+unique_name_in_owner = true
+mouse_filter = 2
+clip_contents = true
+
+[node name="World" type="Node2D" parent="Column/Frame/Stage"]
+unique_name_in_owner = true
+
+[node name="Art" type="Node2D" parent="Column/Frame/Stage/World"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Plate" type="TextureRect" parent="Column/Frame/Stage/World/Art"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Back" type="Control" parent="Column/Frame/Stage/World/Art"]
+mouse_filter = 2
+
+[node name="Ground" type="Control" parent="Column/Frame/Stage/World/Art"]
+mouse_filter = 2
+
+[node name="Runners" type="Node2D" parent="Column/Frame/Stage/World/Art"]
+
+[node name="Front" type="Control" parent="Column/Frame/Stage/World/Art"]
+mouse_filter = 2
+
+[node name="HudArt" type="Control" parent="Column/Frame/Stage/World/Art"]
+offset_left = 278.0
+offset_top = 4.0
+offset_right = 884.0
+offset_bottom = 111.0
+mouse_filter = 2
+
+[node name="Instruments" type="Node2D" parent="Column/Frame/Stage/World"]
+unique_name_in_owner = true
+
+[node name="Actions" type="HBoxContainer" parent="Column"]
+unique_name_in_owner = true
+alignment = 1
+
+[node name="Left" type="Button" parent="Column/Actions"]
+unique_name_in_owner = true
+text = "← Left [A]"
+
+[node name="Right" type="Button" parent="Column/Actions"]
+unique_name_in_owner = true
+text = "Right [D] →"
+
+[node name="Boost" type="Button" parent="Column/Actions"]
+unique_name_in_owner = true
+text = "Boost [Shift]"
+
+[node name="Fire" type="Button" parent="Column/Actions"]
+unique_name_in_owner = true
+text = "Shoot [Space]"
+
+[node name="Reload" type="Button" parent="Column/Actions"]
+unique_name_in_owner = true
+text = "Reload [R]"
+
+[node name="Wallet" type="Label" parent="Column"]
+theme_type_variation = &"CounterLabel"
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="ArtNotice" type="Label" parent="Column"]
+theme_type_variation = &"BodyLabel"
+unique_name_in_owner = true
+visible = false
+autowrap_mode = 3
+
+[node name="Navigation" type="HBoxContainer" parent="Column"]
+unique_name_in_owner = true
+
+[node name="Retry" type="Button" parent="Column/Navigation"]
+unique_name_in_owner = true
+text = "Retry"
+
+[node name="Home" type="Button" parent="Column/Navigation"]
+unique_name_in_owner = true
+text = "Back to start"

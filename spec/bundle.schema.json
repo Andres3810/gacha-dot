@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bundle local v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "source_swf_sha256", "scale", "modules"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_swf_sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+    "scale": {"type": "integer", "enum": [1, 2, 4]},
+    "modules": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"enum": ["character", "backgrounds", "ui", "memory_match", "minigames", "combat", "combat_ui", "combat_secret", "combat_data", "audio", "fonts", "texts", "screens", "arcade_menu", "arcade_play", "arcade_messages", "presets", "studio", "gacha", "gacha_data", "units", "units_data", "extra_slots"]},
+      "additionalProperties": {"$ref": "#/$defs/module"},
+      "properties": {
+        "ui": {"$ref": "#/$defs/module", "properties": {"timelines": {"properties": {
+          "home_beats": {"description": "24517 · animación de Home"},
+          "news_banner": {"description": "25568 · novedades"},
+          "gift_button": {"description": "25572 · acceso a regalos"},
+          "tool_strip": {"description": "25576 · cinco herramientas"},
+          "free_gems": {"description": "25680 · acceso bajo los slots"},
+          "editor_slot": {"description": "25842 · selector lateral del editor"},
+          "gift_panel": {"description": "28074 · regalos"},
+          "news_panel": {"description": "28117 · noticias"},
+          "slot_exchange": {"description": "28161 · intercambio de slots"},
+          "home_profile": {"description": "28179 · ficha Home"},
+          "restore_ui": {"description": "28345 · retorno de UI oculta"},
+          "release_input": {"description": "28347 · fin de pulsación mantenida"},
+          "code_panel": {"description": "28413 · transferencia de códigos"},
+          "ad_panel": {"description": "28456 · panel de anuncio"},
+          "ad_wait": {"description": "28460 · espera de anuncio"},
+          "tutorial": {"description": "28645 · ayuda"},
+          "music_transition": {"description": "28654 · transición musical"},
+          "rating": {"description": "28671 · valoración"},
+          "player_profile": {"description": "28729 · perfil de jugador"},
+          "loading": {"description": "28734 · transición de carga"}
+        }}}},
+        "memory_match": {"$ref": "#/$defs/module", "required": ["clip_map"]},
+        "units_data": {"$ref": "#/$defs/indexed", "properties": {"index": {"const": "units_data/index.json"}}},
+        "extra_slots": {"$ref": "#/$defs/indexed", "properties": {"index": {"const": "extra_slots/index.json"}}},
+        "gacha_data": {"$ref": "#/$defs/indexed", "properties": {"index": {"const": "gacha_data/index.json"}}},
+        "screens": {"$ref": "#/$defs/module", "description": "Raices visuales opcionales de titulo y Opciones; title_logo es una hoja directa. El indice puede reutilizar PNG del mismo bundle."},
+        "audio": {"$ref": "#/$defs/indexed"},
+        "combat_data": {"$ref": "#/$defs/indexed", "properties": {"index": {"const": "combat_data/index.json"}}},
+        "arcade_messages": {"$ref": "#/$defs/indexed"},
+        "presets": {
+          "type": "object", "additionalProperties": false, "required": ["index"],
+          "properties": {
+            "index": {"const": "presets/initial_slots.json"}, "catalog": {"const": "presets/catalog.json"},
+            "objects": {"const": "presets/objects.json"}
+          }
+        },
+        "fonts": {"$ref": "#/$defs/indexed"},
+        "texts": {"$ref": "#/$defs/indexed"}
+      }
+    }
+  },
+  "$defs": {
+    "indexed": {
+      "description": "Modulo autonomo opcional: una carpeta propia y un indice, sin timelines ni hojas.",
+      "type": "object", "additionalProperties": false, "required": ["index"],
+      "properties": {"index": {"$ref": "#/$defs/path"}}
+    },
+    "path": {
+      "description": "Documento JSON relativo al bundle, sin unidades, esquemas URI ni segmentos de navegacion.",
+      "type": "string", "pattern": "^(?!(?:[^/]+/)*(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:/|\\.))(?:[a-z0-9_-]+/)*[a-z0-9_-]+\\.json(?![\\s\\S])"
+    },
+    "module": {
+      "type": "object", "additionalProperties": false, "required": ["timelines", "leaf_assets"],
+      "properties": {
+        "timelines": {
+          "type": "object", "minProperties": 1,
+          "propertyNames": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"},
+          "additionalProperties": {"$ref": "#/$defs/path"}
+        },
+        "leaf_roots": {
+          "type": "object", "minProperties": 1,
+          "propertyNames": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"},
+          "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 65535}
+        },
+        "leaf_assets": {"$ref": "#/$defs/path"}, "clip_map": {"$ref": "#/$defs/path"}
+      }
+    }
+  }
+}

@@ -1,0 +1,330 @@
+logicalLayer	instancePath	parentPath	sourceClass	frameKey	frameKeyLine	maxFromThisClip
+actor.figure	char		chara			
+actor.figure.pose	char.char	char	gacha_club_fla.character_86			
+actor.figure.pose.farFoot	char.char.backfoot	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.farFoot.knee	char.char.backfoot.knee	char.char.backfoot	gacha_club_fla.MainTimeline	knee2x	53	
+actor.figure.pose.farFoot.knee.c1	char.char.backfoot.knee.c1	char.char.backfoot.knee	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.knee.c2	char.char.backfoot.knee.c2	char.char.backfoot.knee	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.knee.c3	char.char.backfoot.knee.c3	char.char.backfoot.knee	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.pants	char.char.backfoot.pants	char.char.backfoot	gacha_club_fla.MainTimeline	pants2x	51	
+actor.figure.pose.farFoot.pants.c1	char.char.backfoot.pants.c1	char.char.backfoot.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.pants.c2	char.char.backfoot.pants.c2	char.char.backfoot.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.pants.c3	char.char.backfoot.pants.c3	char.char.backfoot.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.shoe	char.char.backfoot.shoe	char.char.backfoot	gacha_club_fla.MainTimeline	shoes2x	61	
+actor.figure.pose.farFoot.shoe.c1	char.char.backfoot.shoe.c1	char.char.backfoot.shoe	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.shoe.c2	char.char.backfoot.shoe.c2	char.char.backfoot.shoe	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.shoe.c3	char.char.backfoot.shoe.c3	char.char.backfoot.shoe	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.skinc	char.char.backfoot.skinc	char.char.backfoot	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.skinc.c1	char.char.backfoot.skinc.c1	char.char.backfoot.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.skinc.c2	char.char.backfoot.skinc.c2	char.char.backfoot.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.socks	char.char.backfoot.socks	char.char.backfoot	gacha_club_fla.MainTimeline	socks2x	57	
+actor.figure.pose.farFoot.socks.c1	char.char.backfoot.socks.c1	char.char.backfoot.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.socks.c2	char.char.backfoot.socks.c2	char.char.backfoot.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.farFoot.socks.c3	char.char.backfoot.socks.c3	char.char.backfoot.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair	char.char.backhair	char.char	gacha_club_fla.charposes1x_95	headflip	2	
+actor.figure.pose.backHair.backhair	char.char.backhair.backhair	char.char.backhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.backhair	char.char.backhair.backhair.backhair	char.char.backhair.backhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.backhair.backhair	char.char.backhair.backhair.backhair.backhair	char.char.backhair.backhair.backhair	gacha_club_fla.MainTimeline	backhair	11	maxbackhair
+actor.figure.pose.backHair.backhair.backhair.backhair.c1	char.char.backhair.backhair.backhair.backhair.c1	char.char.backhair.backhair.backhair.backhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.backhair.backhair.c2	char.char.backhair.backhair.backhair.backhair.c2	char.char.backhair.backhair.backhair.backhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.backhair.backhair.c4	char.char.backhair.backhair.backhair.backhair.c4	char.char.backhair.backhair.backhair.backhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.backhair.backhair.c5	char.char.backhair.backhair.backhair.backhair.c5	char.char.backhair.backhair.backhair.backhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.ponytail	char.char.backhair.backhair.ponytail	char.char.backhair.backhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.ponytail.ponytail	char.char.backhair.backhair.ponytail.ponytail	char.char.backhair.backhair.ponytail	gacha_club_fla.MainTimeline	ponytail	12	maxponytail
+actor.figure.pose.backHair.backhair.ponytail.ponytail.c1	char.char.backhair.backhair.ponytail.ponytail.c1	char.char.backhair.backhair.ponytail.ponytail	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.ponytail.ponytail.c2	char.char.backhair.backhair.ponytail.ponytail.c2	char.char.backhair.backhair.ponytail.ponytail	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.ponytail.ponytail.c3	char.char.backhair.backhair.ponytail.ponytail.c3	char.char.backhair.backhair.ponytail.ponytail	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.ponytail.ponytail.c4	char.char.backhair.backhair.ponytail.ponytail.c4	char.char.backhair.backhair.ponytail.ponytail	gacha_club_fla.MainTimeline			
+actor.figure.pose.backHair.backhair.ponytail.ponytail.c5	char.char.backhair.backhair.ponytail.ponytail.c5	char.char.backhair.backhair.ponytail.ponytail	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand	char.char.backhand	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.farHand.handx	char.char.backhand.handx	char.char.backhand	gacha_club_fla.MainTimeline	hand2x	17	
+actor.figure.pose.farHand.handx.c1	char.char.backhand.handx.c1	char.char.backhand.handx	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand.handx.c2	char.char.backhand.handx.c2	char.char.backhand.handx	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand.handx.glove	char.char.backhand.handx.glove	char.char.backhand.handx	gacha_club_fla.MainTimeline	gloves2x	40	
+actor.figure.pose.farHand.handx.glove.c1	char.char.backhand.handx.glove.c1	char.char.backhand.handx.glove	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand.handx.glove.c2	char.char.backhand.handx.glove.c2	char.char.backhand.handx.glove	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand.handx.glove.c3	char.char.backhand.handx.glove.c3	char.char.backhand.handx.glove	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand.handx.wrist	char.char.backhand.handx.wrist	char.char.backhand.handx	gacha_club_fla.MainTimeline	wrist2x	69	
+actor.figure.pose.farHand.handx.wrist.c1	char.char.backhand.handx.wrist.c1	char.char.backhand.handx.wrist	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand.handx.wrist.c2	char.char.backhand.handx.wrist.c2	char.char.backhand.handx.wrist	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand.handx.wrist.c3	char.char.backhand.handx.wrist.c3	char.char.backhand.handx.wrist	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand.sleeves	char.char.backhand.sleeves	char.char.backhand	gacha_club_fla.MainTimeline	sleeves2x	36	
+actor.figure.pose.farHand.sleeves.c1	char.char.backhand.sleeves.c1	char.char.backhand.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand.sleeves.c2	char.char.backhand.sleeves.c2	char.char.backhand.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.farHand.sleeves.c3	char.char.backhand.sleeves.c3	char.char.backhand.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.farShoulder	char.char.backshoulder	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.farShoulder.shoulder	char.char.backshoulder.shoulder	char.char.backshoulder	gacha_club_fla.MainTimeline	shoulder2x	34	
+actor.figure.pose.farShoulder.shoulder.c1	char.char.backshoulder.shoulder.c1	char.char.backshoulder.shoulder	gacha_club_fla.MainTimeline			
+actor.figure.pose.farShoulder.shoulder.c2	char.char.backshoulder.shoulder.c2	char.char.backshoulder.shoulder	gacha_club_fla.MainTimeline			
+actor.figure.pose.farShoulder.shoulder.c3	char.char.backshoulder.shoulder.c3	char.char.backshoulder.shoulder	gacha_club_fla.MainTimeline			
+actor.figure.pose.farShoulder.skinc	char.char.backshoulder.skinc	char.char.backshoulder	gacha_club_fla.MainTimeline			
+actor.figure.pose.farShoulder.skinc.c1	char.char.backshoulder.skinc.c1	char.char.backshoulder.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.farShoulder.skinc.c2	char.char.backshoulder.skinc.c2	char.char.backshoulder.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.farShoulder.sleeves	char.char.backshoulder.sleeves	char.char.backshoulder	gacha_club_fla.MainTimeline	sleeves2x	38	
+actor.figure.pose.farShoulder.sleeves.c1	char.char.backshoulder.sleeves.c1	char.char.backshoulder.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.farShoulder.sleeves.c2	char.char.backshoulder.sleeves.c2	char.char.backshoulder.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.farShoulder.sleeves.c3	char.char.backshoulder.sleeves.c3	char.char.backshoulder.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.farThigh	char.char.backthigh	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.farThigh.pants	char.char.backthigh.pants	char.char.backthigh	gacha_club_fla.MainTimeline	pants2x	50	
+actor.figure.pose.farThigh.pants.c1	char.char.backthigh.pants.c1	char.char.backthigh.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.farThigh.pants.c2	char.char.backthigh.pants.c2	char.char.backthigh.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.farThigh.pants.c3	char.char.backthigh.pants.c3	char.char.backthigh.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.farThigh.skinc	char.char.backthigh.skinc	char.char.backthigh	gacha_club_fla.MainTimeline			
+actor.figure.pose.farThigh.skinc.c1	char.char.backthigh.skinc.c1	char.char.backthigh.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.farThigh.skinc.c2	char.char.backthigh.skinc.c2	char.char.backthigh.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.farThigh.socks	char.char.backthigh.socks	char.char.backthigh	gacha_club_fla.MainTimeline	socks2x	56	
+actor.figure.pose.farThigh.socks.c1	char.char.backthigh.socks.c1	char.char.backthigh.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.farThigh.socks.c2	char.char.backthigh.socks.c2	char.char.backthigh.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.farThigh.socks.c3	char.char.backthigh.socks.c3	char.char.backthigh.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.farProp	char.char.backweapon	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.farProp.weapon	char.char.backweapon.weapon	char.char.backweapon	gacha_club_fla.MainTimeline	weapon2x	71	
+actor.figure.pose.farProp.weapon.c1	char.char.backweapon.weapon.c1	char.char.backweapon.weapon	gacha_club_fla.MainTimeline			
+actor.figure.pose.farProp.weapon.c2	char.char.backweapon.weapon.c2	char.char.backweapon.weapon	gacha_club_fla.MainTimeline			
+actor.figure.pose.farProp.weapon.c3	char.char.backweapon.weapon.c3	char.char.backweapon.weapon	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist	char.char.belt	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.waist.belt1	char.char.belt.belt1	char.char.belt	gacha_club_fla.MainTimeline	belt1x	58	maxbelt
+actor.figure.pose.waist.belt1.c1	char.char.belt.belt1.c1	char.char.belt.belt1	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.belt1.c2	char.char.belt.belt1.c2	char.char.belt.belt1	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.belt1.c3	char.char.belt.belt1.c3	char.char.belt.belt1	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.belt2	char.char.belt.belt2	char.char.belt	gacha_club_fla.MainTimeline	belt2x	59	
+actor.figure.pose.waist.belt2.c1	char.char.belt.belt2.c1	char.char.belt.belt2	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.belt2.c2	char.char.belt.belt2.c2	char.char.belt.belt2	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.belt2.c3	char.char.belt.belt2.c3	char.char.belt.belt2	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.jacket	char.char.belt.jacket	char.char.belt	gacha_club_fla.MainTimeline	shirtex	44	
+actor.figure.pose.waist.jacket.c1	char.char.belt.jacket.c1	char.char.belt.jacket	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.jacket.c2	char.char.belt.jacket.c2	char.char.belt.jacket	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.jacket.c3	char.char.belt.jacket.c3	char.char.belt.jacket	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.shirt	char.char.belt.shirt	char.char.belt	gacha_club_fla.MainTimeline	shirt	42	
+actor.figure.pose.waist.shirt.c1	char.char.belt.shirt.c1	char.char.belt.shirt	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.shirt.c2	char.char.belt.shirt.c2	char.char.belt.shirt	gacha_club_fla.MainTimeline			
+actor.figure.pose.waist.shirt.c3	char.char.belt.shirt.c3	char.char.belt.shirt	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso	char.char.body	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.torso.jacket	char.char.body.jacket	char.char.body	gacha_club_fla.MainTimeline	shirtex	43	maxshirtex
+actor.figure.pose.torso.jacket.c1	char.char.body.jacket.c1	char.char.body.jacket	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.jacket.c2	char.char.body.jacket.c2	char.char.body.jacket	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.jacket.c3	char.char.body.jacket.c3	char.char.body.jacket	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.logo	char.char.body.logo	char.char.body	gacha_club_fla.MainTimeline	logopos	45	
+actor.figure.pose.torso.logo.c1	char.char.body.logo.c1	char.char.body.logo	gacha_club_fla.MainTimeline	logo	46	maxlogo
+actor.figure.pose.torso.pants	char.char.body.pants	char.char.body	gacha_club_fla.MainTimeline	pants1x	47	
+actor.figure.pose.torso.pants.c1	char.char.body.pants.c1	char.char.body.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.pants.c2	char.char.body.pants.c2	char.char.body.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.pants.c3	char.char.body.pants.c3	char.char.body.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.shirt	char.char.body.shirt	char.char.body	gacha_club_fla.MainTimeline	shirt	41	maxshirt
+actor.figure.pose.torso.shirt.c1	char.char.body.shirt.c1	char.char.body.shirt	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.shirt.c2	char.char.body.shirt.c2	char.char.body.shirt	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.shirt.c3	char.char.body.shirt.c3	char.char.body.shirt	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.skinc	char.char.body.skinc	char.char.body	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.skinc.c1	char.char.body.skinc.c1	char.char.body.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.torso.skinc.c2	char.char.body.skinc.c2	char.char.body.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.cape	char.char.cape	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.cape.cape	char.char.cape.cape	char.char.cape	gacha_club_fla.MainTimeline			
+actor.figure.pose.cape.cape.cape	char.char.cape.cape.cape	char.char.cape.cape	gacha_club_fla.MainTimeline	cape	62	maxcape
+actor.figure.pose.cape.cape.cape.c1	char.char.cape.cape.cape.c1	char.char.cape.cape.cape	gacha_club_fla.MainTimeline			
+actor.figure.pose.cape.cape.cape.c2	char.char.cape.cape.cape.c2	char.char.cape.cape.cape	gacha_club_fla.MainTimeline			
+actor.figure.pose.cape.cape.cape.c3	char.char.cape.cape.cape.c3	char.char.cape.cape.cape	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot	char.char.foot	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.nearFoot.knee	char.char.foot.knee	char.char.foot	gacha_club_fla.MainTimeline	knee1x	52	maxknee
+actor.figure.pose.nearFoot.knee.c1	char.char.foot.knee.c1	char.char.foot.knee	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.knee.c2	char.char.foot.knee.c2	char.char.foot.knee	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.knee.c3	char.char.foot.knee.c3	char.char.foot.knee	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.pants	char.char.foot.pants	char.char.foot	gacha_club_fla.MainTimeline	pants1x	49	
+actor.figure.pose.nearFoot.pants.c1	char.char.foot.pants.c1	char.char.foot.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.pants.c2	char.char.foot.pants.c2	char.char.foot.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.pants.c3	char.char.foot.pants.c3	char.char.foot.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.shoe	char.char.foot.shoe	char.char.foot	gacha_club_fla.MainTimeline	shoes1x	60	maxshoes
+actor.figure.pose.nearFoot.shoe.c1	char.char.foot.shoe.c1	char.char.foot.shoe	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.shoe.c2	char.char.foot.shoe.c2	char.char.foot.shoe	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.shoe.c3	char.char.foot.shoe.c3	char.char.foot.shoe	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.skinc	char.char.foot.skinc	char.char.foot	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.skinc.c1	char.char.foot.skinc.c1	char.char.foot.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.skinc.c2	char.char.foot.skinc.c2	char.char.foot.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.socks	char.char.foot.socks	char.char.foot	gacha_club_fla.MainTimeline	socks1x	55	maxsocks
+actor.figure.pose.nearFoot.socks.c1	char.char.foot.socks.c1	char.char.foot.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.socks.c2	char.char.foot.socks.c2	char.char.foot.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearFoot.socks.c3	char.char.foot.socks.c3	char.char.foot.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand	char.char.handx	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.nearHand.handx	char.char.handx.handx	char.char.handx	gacha_club_fla.MainTimeline	hand1x	16	
+actor.figure.pose.nearHand.handx.c1	char.char.handx.handx.c1	char.char.handx.handx	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand.handx.c2	char.char.handx.handx.c2	char.char.handx.handx	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand.handx.glove	char.char.handx.handx.glove	char.char.handx.handx	gacha_club_fla.MainTimeline	gloves1x	39	maxgloves
+actor.figure.pose.nearHand.handx.glove.c1	char.char.handx.handx.glove.c1	char.char.handx.handx.glove	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand.handx.glove.c2	char.char.handx.handx.glove.c2	char.char.handx.handx.glove	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand.handx.glove.c3	char.char.handx.handx.glove.c3	char.char.handx.handx.glove	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand.handx.wrist	char.char.handx.handx.wrist	char.char.handx.handx	gacha_club_fla.MainTimeline	wrist1x	68	maxwrist
+actor.figure.pose.nearHand.handx.wrist.c1	char.char.handx.handx.wrist.c1	char.char.handx.handx.wrist	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand.handx.wrist.c2	char.char.handx.handx.wrist.c2	char.char.handx.handx.wrist	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand.handx.wrist.c3	char.char.handx.handx.wrist.c3	char.char.handx.handx.wrist	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand.sleeves	char.char.handx.sleeves	char.char.handx	gacha_club_fla.MainTimeline	sleeves1x	37	
+actor.figure.pose.nearHand.sleeves.c1	char.char.handx.sleeves.c1	char.char.handx.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand.sleeves.c2	char.char.handx.sleeves.c2	char.char.handx.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearHand.sleeves.c3	char.char.handx.sleeves.c3	char.char.handx.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.head	char.char.head	char.char	gacha_club_fla.charposes1x_95	headflip	1	
+actor.figure.pose.head.head	char.char.head.head	char.char.head	gacha_club_fla.MainTimeline	headlayer	3	
+actor.figure.pose.head.head.accessory1	char.char.head.head.accessory1	char.char.head.head	gacha_club_fla.headhead_5002	accessory1x	25	maxaccessory
+actor.figure.pose.head.head.accessory1.c1	char.char.head.head.accessory1.c1	char.char.head.head.accessory1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.accessory1.c2	char.char.head.head.accessory1.c2	char.char.head.head.accessory1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.accessory1.c3	char.char.head.head.accessory1.c3	char.char.head.head.accessory1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.accessory2	char.char.head.head.accessory2	char.char.head.head	gacha_club_fla.headhead_5002	accessory2x	26	
+actor.figure.pose.head.head.accessory2.c1	char.char.head.head.accessory2.c1	char.char.head.head.accessory2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.accessory2.c2	char.char.head.head.accessory2.c2	char.char.head.head.accessory2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.accessory2.c3	char.char.head.head.accessory2.c3	char.char.head.head.accessory2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.accessory3	char.char.head.head.accessory3	char.char.head.head	gacha_club_fla.headhead_5002	accessory3x	27	
+actor.figure.pose.head.head.accessory3.c1	char.char.head.head.accessory3.c1	char.char.head.head.accessory3	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.accessory3.c2	char.char.head.head.accessory3.c2	char.char.head.head.accessory3	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.accessory3.c3	char.char.head.head.accessory3.c3	char.char.head.head.accessory3	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.ahoge	char.char.head.head.ahoge	char.char.head.head	gacha_club_fla.headhead_5002			
+actor.figure.pose.head.head.ahoge.ahoge	char.char.head.head.ahoge.ahoge	char.char.head.head.ahoge	gacha_club_fla.MainTimeline	ahoge	10	maxahoge
+actor.figure.pose.head.head.ahoge.ahoge.c1	char.char.head.head.ahoge.ahoge.c1	char.char.head.head.ahoge.ahoge	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.ahoge.ahoge.c2	char.char.head.head.ahoge.ahoge.c2	char.char.head.head.ahoge.ahoge	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.ahoge.ahoge.c5	char.char.head.head.ahoge.ahoge.c5	char.char.head.head.ahoge.ahoge	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.blush	char.char.head.head.blush	char.char.head.head	gacha_club_fla.headhead_5002	blush	21	maxblush
+actor.figure.pose.head.head.eye1	char.char.head.head.eye1	char.char.head.head	gacha_club_fla.headhead_5002	eyes1x	6	maxeyes
+actor.figure.pose.head.head.eye1.blinkx	char.char.head.head.eye1.blinkx	char.char.head.head.eye1	gacha_club_fla.lefteyye_6917			
+actor.figure.pose.head.head.eye1.blinkx.c3	char.char.head.head.eye1.blinkx.c3	char.char.head.head.eye1.blinkx	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye1.eye1	char.char.head.head.eye1.eye1	char.char.head.head.eye1	gacha_club_fla.lefteyye_6917			
+actor.figure.pose.head.head.eye1.eye1.c1	char.char.head.head.eye1.eye1.c1	char.char.head.head.eye1.eye1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye1.eye1.c2	char.char.head.head.eye1.eye1.c2	char.char.head.head.eye1.eye1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye1.eye1.c3	char.char.head.head.eye1.eye1.c3	char.char.head.head.eye1.eye1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye1.eye1.pupil	char.char.head.head.eye1.eye1.pupil	char.char.head.head.eye1.eye1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye1.eye1.pupil.pupil	char.char.head.head.eye1.eye1.pupil.pupil	char.char.head.head.eye1.eye1.pupil	gacha_club_fla.MainTimeline	pupil1x	14	maxpupil
+actor.figure.pose.head.head.eye1.eye1.pupil.pupil.c1	char.char.head.head.eye1.eye1.pupil.pupil.c1	char.char.head.head.eye1.eye1.pupil.pupil	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye1.eye1.pupil.pupil.c2	char.char.head.head.eye1.eye1.pupil.pupil.c2	char.char.head.head.eye1.eye1.pupil.pupil	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye1.highlight	char.char.head.head.eye1.highlight	char.char.head.head.eye1	gacha_club_fla.lefteyye_6917			
+actor.figure.pose.head.head.eye2	char.char.head.head.eye2	char.char.head.head	gacha_club_fla.headhead_5002	eyes2x	5	
+actor.figure.pose.head.head.eye2.blinkx	char.char.head.head.eye2.blinkx	char.char.head.head.eye2	gacha_club_fla.rightyeye_6340			
+actor.figure.pose.head.head.eye2.blinkx.c3	char.char.head.head.eye2.blinkx.c3	char.char.head.head.eye2.blinkx	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye2.eye2	char.char.head.head.eye2.eye2	char.char.head.head.eye2	gacha_club_fla.rightyeye_6340			
+actor.figure.pose.head.head.eye2.eye2.c1	char.char.head.head.eye2.eye2.c1	char.char.head.head.eye2.eye2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye2.eye2.c2	char.char.head.head.eye2.eye2.c2	char.char.head.head.eye2.eye2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye2.eye2.c3	char.char.head.head.eye2.eye2.c3	char.char.head.head.eye2.eye2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye2.eye2.pupil	char.char.head.head.eye2.eye2.pupil	char.char.head.head.eye2.eye2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye2.eye2.pupil.pupil	char.char.head.head.eye2.eye2.pupil.pupil	char.char.head.head.eye2.eye2.pupil	gacha_club_fla.MainTimeline	pupil2x	15	
+actor.figure.pose.head.head.eye2.eye2.pupil.pupil.c1	char.char.head.head.eye2.eye2.pupil.pupil.c1	char.char.head.head.eye2.eye2.pupil.pupil	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye2.eye2.pupil.pupil.c2	char.char.head.head.eye2.eye2.pupil.pupil.c2	char.char.head.head.eye2.eye2.pupil.pupil	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eye2.highlight	char.char.head.head.eye2.highlight	char.char.head.head.eye2	gacha_club_fla.rightyeye_6340			
+actor.figure.pose.head.head.eye2.highlight2	char.char.head.head.eye2.highlight2	char.char.head.head.eye2	gacha_club_fla.rightyeye_6340			
+actor.figure.pose.head.head.eyebrow1	char.char.head.head.eyebrow1	char.char.head.head	gacha_club_fla.headhead_5002			
+actor.figure.pose.head.head.eyebrow1.eyebrow1	char.char.head.head.eyebrow1.eyebrow1	char.char.head.head.eyebrow1	gacha_club_fla.MainTimeline	eyebrows1x	18	maxeyebrows
+actor.figure.pose.head.head.eyebrow1.eyebrow1.c1	char.char.head.head.eyebrow1.eyebrow1.c1	char.char.head.head.eyebrow1.eyebrow1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eyebrow1.eyebrow1.c2	char.char.head.head.eyebrow1.eyebrow1.c2	char.char.head.head.eyebrow1.eyebrow1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eyebrow2	char.char.head.head.eyebrow2	char.char.head.head	gacha_club_fla.headhead_5002			
+actor.figure.pose.head.head.eyebrow2.eyebrow2	char.char.head.head.eyebrow2.eyebrow2	char.char.head.head.eyebrow2	gacha_club_fla.MainTimeline	eyebrows2x	19	
+actor.figure.pose.head.head.eyebrow2.eyebrow2.c1	char.char.head.head.eyebrow2.eyebrow2.c1	char.char.head.head.eyebrow2.eyebrow2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.eyebrow2.eyebrow2.c2	char.char.head.head.eyebrow2.eyebrow2.c2	char.char.head.head.eyebrow2.eyebrow2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.faceshadow	char.char.head.head.faceshadow	char.char.head.head	gacha_club_fla.headhead_5002	faceshadow	13	maxfaceshadow
+actor.figure.pose.head.head.fronthair	char.char.head.head.fronthair	char.char.head.head	gacha_club_fla.headhead_5002			
+actor.figure.pose.head.head.fronthair.fronthair	char.char.head.head.fronthair.fronthair	char.char.head.head.fronthair	gacha_club_fla.MainTimeline	fronthairrot	76	
+actor.figure.pose.head.head.fronthair.fronthair.fronthair	char.char.head.head.fronthair.fronthair.fronthair	char.char.head.head.fronthair.fronthair	gacha_club_fla.MainTimeline	fronthair	7	maxfronthair
+actor.figure.pose.head.head.fronthair.fronthair.fronthair.c1	char.char.head.head.fronthair.fronthair.fronthair.c1	char.char.head.head.fronthair.fronthair.fronthair	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.fronthair.fronthair.fronthair.c2	char.char.head.head.fronthair.fronthair.fronthair.c2	char.char.head.head.fronthair.fronthair.fronthair	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.fronthair.fronthair.fronthair.c3	char.char.head.head.fronthair.fronthair.fronthair.c3	char.char.head.head.fronthair.fronthair.fronthair	gacha_club_fla.MainTimeline	highlights	8	
+actor.figure.pose.head.head.fronthair.fronthair.fronthair.c5	char.char.head.head.fronthair.fronthair.fronthair.c5	char.char.head.head.fronthair.fronthair.fronthair	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.glasses	char.char.head.head.glasses	char.char.head.head	gacha_club_fla.headhead_5002	glasses	24	maxglasses
+actor.figure.pose.head.head.glasses.c1	char.char.head.head.glasses.c1	char.char.head.head.glasses	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.glasses.c2	char.char.head.head.glasses.c2	char.char.head.head.glasses	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.glasses.c3	char.char.head.head.glasses.c3	char.char.head.head.glasses	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.hat	char.char.head.head.hat	char.char.head.head	gacha_club_fla.headhead_5002	hat	28	maxhat
+actor.figure.pose.head.head.hat.c1	char.char.head.head.hat.c1	char.char.head.head.hat	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.hat.c2	char.char.head.head.hat.c2	char.char.head.head.hat	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.hat.c3	char.char.head.head.hat.c3	char.char.head.head.hat	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.mouth	char.char.head.head.mouth	char.char.head.head	gacha_club_fla.headhead_5002	mouth	20	maxmouth
+actor.figure.pose.head.head.mouth.c1	char.char.head.head.mouth.c1	char.char.head.head.mouth	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.mouth.c2	char.char.head.head.mouth.c2	char.char.head.head.mouth	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.mouth.c3	char.char.head.head.mouth.c3	char.char.head.head.mouth	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.nose	char.char.head.head.nose	char.char.head.head	gacha_club_fla.headhead_5002	nose	23	maxnose
+actor.figure.pose.head.head.nose.c1	char.char.head.head.nose.c1	char.char.head.head.nose	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.nose.c2	char.char.head.head.nose.c2	char.char.head.head.nose	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other1	char.char.head.head.other1	char.char.head.head	gacha_club_fla.headhead_5002	other1x	29	maxother
+actor.figure.pose.head.head.other1.c1	char.char.head.head.other1.c1	char.char.head.head.other1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other1.c2	char.char.head.head.other1.c2	char.char.head.head.other1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other1.c3	char.char.head.head.other1.c3	char.char.head.head.other1	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other2	char.char.head.head.other2	char.char.head.head	gacha_club_fla.headhead_5002	other2x	30	
+actor.figure.pose.head.head.other2.c1	char.char.head.head.other2.c1	char.char.head.head.other2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other2.c2	char.char.head.head.other2.c2	char.char.head.head.other2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other2.c3	char.char.head.head.other2.c3	char.char.head.head.other2	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other3	char.char.head.head.other3	char.char.head.head	gacha_club_fla.headhead_5002	other3x	31	
+actor.figure.pose.head.head.other3.c1	char.char.head.head.other3.c1	char.char.head.head.other3	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other3.c2	char.char.head.head.other3.c2	char.char.head.head.other3	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other3.c3	char.char.head.head.other3.c3	char.char.head.head.other3	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other4	char.char.head.head.other4	char.char.head.head	gacha_club_fla.headhead_5002	other4x	32	
+actor.figure.pose.head.head.other4.c1	char.char.head.head.other4.c1	char.char.head.head.other4	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other4.c2	char.char.head.head.other4.c2	char.char.head.head.other4	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.other4.c3	char.char.head.head.other4.c3	char.char.head.head.other4	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.rearhair	char.char.head.head.rearhair	char.char.head.head	gacha_club_fla.headhead_5002	rearhair	9	maxrearhair
+actor.figure.pose.head.head.rearhair.c1	char.char.head.head.rearhair.c1	char.char.head.head.rearhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.rearhair.c2	char.char.head.head.rearhair.c2	char.char.head.head.rearhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.rearhair.c3	char.char.head.head.rearhair.c3	char.char.head.head.rearhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.rearhair.c4	char.char.head.head.rearhair.c4	char.char.head.head.rearhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.rearhair.c5	char.char.head.head.rearhair.c5	char.char.head.head.rearhair	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.skinc	char.char.head.head.skinc	char.char.head.head	gacha_club_fla.headhead_5002	headshape	22	
+actor.figure.pose.head.head.skinc.c1	char.char.head.head.skinc.c1	char.char.head.head.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.head.head.skinc.c2	char.char.head.head.skinc.c2	char.char.head.head.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.neckwear	char.char.scarf	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.neckwear.scarf1	char.char.scarf.scarf1	char.char.scarf	gacha_club_fla.MainTimeline	scarf1x	63	maxscarf
+actor.figure.pose.neckwear.scarf1.c1	char.char.scarf.scarf1.c1	char.char.scarf.scarf1	gacha_club_fla.MainTimeline			
+actor.figure.pose.neckwear.scarf1.c2	char.char.scarf.scarf1.c2	char.char.scarf.scarf1	gacha_club_fla.MainTimeline			
+actor.figure.pose.neckwear.scarf1.c3	char.char.scarf.scarf1.c3	char.char.scarf.scarf1	gacha_club_fla.MainTimeline			
+actor.figure.pose.neckwear.scarf2	char.char.scarf.scarf2	char.char.scarf	gacha_club_fla.MainTimeline	scarf2x	64	
+actor.figure.pose.neckwear.scarf2.c1	char.char.scarf.scarf2.c1	char.char.scarf.scarf2	gacha_club_fla.MainTimeline			
+actor.figure.pose.neckwear.scarf2.c2	char.char.scarf.scarf2.c2	char.char.scarf.scarf2	gacha_club_fla.MainTimeline			
+actor.figure.pose.neckwear.scarf2.c3	char.char.scarf.scarf2.c3	char.char.scarf.scarf2	gacha_club_fla.MainTimeline			
+actor.figure.pose.shield	char.char.shield	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.shield.shield	char.char.shield.shield	char.char.shield	gacha_club_fla.MainTimeline	shield	72	maxshield
+actor.figure.pose.shield.shield.c1	char.char.shield.shield.c1	char.char.shield.shield	gacha_club_fla.MainTimeline			
+actor.figure.pose.shield.shield.c2	char.char.shield.shield.c2	char.char.shield.shield	gacha_club_fla.MainTimeline			
+actor.figure.pose.shield.shield.c3	char.char.shield.shield.c3	char.char.shield.shield	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearShoulder	char.char.shoulder	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.nearShoulder.shoulder	char.char.shoulder.shoulder	char.char.shoulder	gacha_club_fla.MainTimeline	shoulder1x	33	maxshoulder
+actor.figure.pose.nearShoulder.shoulder.c1	char.char.shoulder.shoulder.c1	char.char.shoulder.shoulder	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearShoulder.shoulder.c2	char.char.shoulder.shoulder.c2	char.char.shoulder.shoulder	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearShoulder.shoulder.c3	char.char.shoulder.shoulder.c3	char.char.shoulder.shoulder	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearShoulder.skinc	char.char.shoulder.skinc	char.char.shoulder	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearShoulder.skinc.c1	char.char.shoulder.skinc.c1	char.char.shoulder.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearShoulder.skinc.c2	char.char.shoulder.skinc.c2	char.char.shoulder.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearShoulder.sleeves	char.char.shoulder.sleeves	char.char.shoulder	gacha_club_fla.MainTimeline	sleeves1x	35	maxsleeves
+actor.figure.pose.nearShoulder.sleeves.c1	char.char.shoulder.sleeves.c1	char.char.shoulder.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearShoulder.sleeves.c2	char.char.shoulder.sleeves.c2	char.char.shoulder.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearShoulder.sleeves.c3	char.char.shoulder.sleeves.c3	char.char.shoulder.sleeves	gacha_club_fla.MainTimeline			
+actor.figure.pose.tail	char.char.tail	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.tail.tail	char.char.tail.tail	char.char.tail	gacha_club_fla.MainTimeline			
+actor.figure.pose.tail.tail.tail	char.char.tail.tail.tail	char.char.tail.tail	gacha_club_fla.MainTimeline	tail	67	maxtail
+actor.figure.pose.tail.tail.tail.c1	char.char.tail.tail.tail.c1	char.char.tail.tail.tail	gacha_club_fla.MainTimeline			
+actor.figure.pose.tail.tail.tail.c2	char.char.tail.tail.tail.c2	char.char.tail.tail.tail	gacha_club_fla.MainTimeline			
+actor.figure.pose.tail.tail.tail.c3	char.char.tail.tail.tail.c3	char.char.tail.tail.tail	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearThigh	char.char.thigh	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.nearThigh.pants	char.char.thigh.pants	char.char.thigh	gacha_club_fla.MainTimeline	pants1x	48	maxpants
+actor.figure.pose.nearThigh.pants.c1	char.char.thigh.pants.c1	char.char.thigh.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearThigh.pants.c2	char.char.thigh.pants.c2	char.char.thigh.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearThigh.pants.c3	char.char.thigh.pants.c3	char.char.thigh.pants	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearThigh.skinc	char.char.thigh.skinc	char.char.thigh	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearThigh.skinc.c1	char.char.thigh.skinc.c1	char.char.thigh.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearThigh.skinc.c2	char.char.thigh.skinc.c2	char.char.thigh.skinc	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearThigh.socks	char.char.thigh.socks	char.char.thigh	gacha_club_fla.MainTimeline	socks1x	54	
+actor.figure.pose.nearThigh.socks.c1	char.char.thigh.socks.c1	char.char.thigh.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearThigh.socks.c2	char.char.thigh.socks.c2	char.char.thigh.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearThigh.socks.c3	char.char.thigh.socks.c3	char.char.thigh.socks	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearProp	char.char.weapon	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.nearProp.weapon	char.char.weapon.weapon	char.char.weapon	gacha_club_fla.MainTimeline	weapon1x	70	maxweapon
+actor.figure.pose.nearProp.weapon.c1	char.char.weapon.weapon.c1	char.char.weapon.weapon	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearProp.weapon.c2	char.char.weapon.weapon.c2	char.char.weapon.weapon	gacha_club_fla.MainTimeline			
+actor.figure.pose.nearProp.weapon.c3	char.char.weapon.weapon.c3	char.char.weapon.weapon	gacha_club_fla.MainTimeline			
+actor.figure.pose.wings	char.char.wings	char.char	gacha_club_fla.charposes1x_95			
+actor.figure.pose.wings.wing1	char.char.wings.wing1	char.char.wings	gacha_club_fla.MainTimeline			
+actor.figure.pose.wings.wing1.wing	char.char.wings.wing1.wing	char.char.wings.wing1	gacha_club_fla.MainTimeline	wings1x	65	maxwings
+actor.figure.pose.wings.wing1.wing.c1	char.char.wings.wing1.wing.c1	char.char.wings.wing1.wing	gacha_club_fla.MainTimeline			
+actor.figure.pose.wings.wing1.wing.c2	char.char.wings.wing1.wing.c2	char.char.wings.wing1.wing	gacha_club_fla.MainTimeline			
+actor.figure.pose.wings.wing1.wing.c3	char.char.wings.wing1.wing.c3	char.char.wings.wing1.wing	gacha_club_fla.MainTimeline			
+actor.figure.pose.wings.wing2	char.char.wings.wing2	char.char.wings	gacha_club_fla.MainTimeline			
+actor.figure.pose.wings.wing2.wing	char.char.wings.wing2.wing	char.char.wings.wing2	gacha_club_fla.MainTimeline	wings2x	66	
+actor.figure.pose.wings.wing2.wing.c1	char.char.wings.wing2.wing.c1	char.char.wings.wing2.wing	gacha_club_fla.MainTimeline			
+actor.figure.pose.wings.wing2.wing.c2	char.char.wings.wing2.wing.c2	char.char.wings.wing2.wing	gacha_club_fla.MainTimeline			
+actor.figure.pose.wings.wing2.wing.c3	char.char.wings.wing2.wing.c3	char.char.wings.wing2.wing	gacha_club_fla.MainTimeline			
+actor.figure.chatx	char.chatx	char	gacha_club_fla.character_86			
+actor.figure.emote	char.emote	char	gacha_club_fla.character_86	emotex	4	
+actor.figure.fx	char.fx	char	gacha_club_fla.character_86			
+actor.figure.fx.fx	char.fx.fx	char.fx	gacha_club_fla.MainTimeline	special	74	maxspecial
+actor.figure.fx2	char.fx2	char	gacha_club_fla.character_86			
+actor.figure.fx2.fx	char.fx2.fx	char.fx2	gacha_club_fla.MainTimeline	special2x	75	
+actor.figure.shadow	char.shadow	char	gacha_club_fla.character_86	shadow	73	maxshadows
+actor.hitbox	hitbox		chara			
+actor.pet	pet		chara			maxpets

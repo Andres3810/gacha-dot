@@ -1,0 +1,53 @@
+depth	character_id	instance	class	frames_locales	x_px	y_px	a	b	c	d	resolucion
+1	24708	bgcolx	backgreenscreen_57	30	449.0	252.0	1	0	0	1	backgrounds.base
+5	25165	bgxx	allbgs_84	495	450.0	250.0	1	0	0	1	backgrounds.backdrop
+7	184	groundtouch	-	1	449.8	249.2	19.367279052734375	0	0	10.922744750976562	reuso: hitbox
+9	31198	studioleftbts	-	1	49.1	197.45	1	0	0	1	studio.scene_tools
+123	31214	rightsidebts	-	1	784.9	45.15	1	0	0	1	studio.actor_tools
+182	31222	rightcharbar	-	1	858.0	248.25	1	0	0	1	studio.actor_slots
+434	28345	fullstudiobt	fullbt_11309	2	1133.85	489.1	1	0	0	1	ui.restore_ui
+437	28347	letgo2	lletosog_11310	2	1133.1	446.25	1	0	0	1	ui.release_input
+440	28347	letgo3	lletosog_11310	2	1133.1	446.25	1	0	0	1	ui.release_input
+443	28303	bggo2	bgsstudio_11288	3	1067.8	65.65	1	0	0	1	ui.background_picker
+1624	31285	presetsgo	presetsstudio_11839	2	1034.35	105.9	1	0	0	1	studio.scene_slots
+1825	31311	objectsgo	propsstudio_11844	3	1028.9	144.25	1	0	0	1	studio.objects
+2145	31332	petsgo	petstudio_11851	3	1034.0	182.6	1	0	0	1	studio.pets
+2275	28456	watchadgo2	watchadz_11321	2	1046.5	256.4	1	0	0	1	ui.ad_panel
+2329	31341	movego	movesection_11855	2	1027.0	335.75	1	0	0	1	studio.move
+2351	31374	chatgo	chatopen_11856	2	1024.2	375.9	1	0	0	1	studio.chat
+2476	31400	facego	faceopen_11863	2	1020.15	412.25	1	0	0	1	studio.face
+2653	31407	posego	poseopen_11869	2	1021.0	452.4	1	0	0	1	studio.pose
+2730	31479	narratorgo	projectsaves_11870	2	1144.2	219.8	1	0	0	1	studio.narrator
+3056	25649	fggo2	foregrounds_10787	2	450.0	250.0	1	0	0	1	backgrounds.foreground
+3059	31481	shownarrator	shownarr_11883	2	1305.45	453.0	1	0	0	1	studio.narrator_display
+3061	28343	colorbox	colorwheelbox_11297	2	0.0	0.0	1	0	0	1	ui.palette
+3787	28460	pleasewaitad2	pleasewaitad_11332	2	1240.4	308.3	1	0	0	1	ui.ad_wait
+3791	31482	testfont1	-	-	-118.9	598.2	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3792	31483	testfont2	-	-	-4.9	598.2	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3793	31484	testfont3	-	-	99.05	598.2	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3794	31485	testfont4	-	-	230.05	598.2	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3795	31486	testfont5	-	-	363.4	598.2	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3796	31487	testfont6	-	-	477.4	598.2	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3797	31488	testfont7	-	-	577.05	598.2	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3798	31489	testfont9	-	-	811.9	598.2	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3799	31490	testfont8	-	-	691.95	598.2	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3800	31491	testfont10	-	-	908.95	598.2	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3801	31492	testfont15	-	-	284.85	646.15	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3802	31493	testfont17	-	-	511.15	646.15	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3803	31494	testfont16	-	-	393.4	646.15	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3804	31495	testfont18	-	-	619.45	646.15	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3805	31496	testfont19	-	-	757.95	646.15	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3806	31497	testfont20	-	-	898.05	646.15	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3807	31498	testfont11	-	-	-104.45	646.15	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3808	31499	testfont12	-	-	-9.5	646.15	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3809	31500	testfont14	-	-	190.1	646.15	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3810	31501	testfont13	-	-	84.6	645.6	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3811	31502	testfont	-	-	-201.7	502.8	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3812	31503	scenesnippet	-	-	-90.65	767.7	0.7248382568359375	0	0	0.7248382568359375	texts: DefineEditText
+3813	28734	loadingx2	loadingscree_11391	10	1121.0	-74.75	1	0	0	1	ui.loading
+3815	31523	quickedit	ediit8ha_11884	2	1216.1	316.15	1	0	0	1	studio.quick_edit
+5155	24492	gocir	clickcircleani_8	11	1080.3	592.5	1	0	0	1	arcade_play.click
+5157	24496	fademe3	bigfasde_9	8	-224.4	148.85	1	0	0	1	screens.screen_fade
+5159	24501	adload	adloadd_11	2	985.6	611.55	1	0	0	1	global: anuncio
+5163	31524	topblack2	-	1	457.0	240.55	1	0	0	1	studio.stage_border
+5177	24506	-	-	-	0.0	0.0	1	0	0	1	global: forma

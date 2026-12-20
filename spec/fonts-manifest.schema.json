@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Indice local de fuentes v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "source_swf_sha256", "tag_counts", "roles", "fonts"],
+  "properties": {
+    "schema_version": {"const": 1}, "source_swf_sha256": {"$ref": "#/$defs/hash"},
+    "tag_counts": {
+      "type": "object", "minProperties": 12,
+      "propertyNames": {"enum": ["DefineFont", "DefineFont2", "DefineFont3", "DefineFont4", "DefineFontInfo", "DefineFontInfo2",
+        "DefineFontName", "DefineFontAlignZones", "CSMTextSettings", "DefineText", "DefineText2", "DefineEditText"]},
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "roles": {
+      "description": "Rol tipografico del port -> CharacterID de una fuente con archivo. Vacio si el SWF no es el auditado.",
+      "type": "object",
+      "propertyNames": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(?![\\s\\S])"},
+      "additionalProperties": {"$ref": "#/$defs/id"}
+    },
+    "fonts": {"type": "array", "items": {"$ref": "#/$defs/font"}}
+  },
+  "$defs": {
+    "hash": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+    "id": {"type": "integer", "minimum": 1, "maximum": 65535},
+    "font": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "tag", "symbol", "name", "bold", "italic", "glyph_count", "layout", "static_text_refs", "edit_text_refs"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "tag": {"enum": ["DefineFont", "DefineFont2", "DefineFont3", "DefineFont4"]},
+        "symbol": {"type": ["string", "null"], "minLength": 1},
+        "name": {"type": ["string", "null"], "minLength": 1},
+        "bold": {"type": "boolean"}, "italic": {"type": "boolean"},
+        "glyph_count": {"type": ["integer", "null"], "minimum": 0, "maximum": 65535},
+        "layout": {
+          "description": "Metricas verticales del tag en unidades de em_square; null si el tag no trae layout.",
+          "type": ["object", "null"], "additionalProperties": false,
+          "required": ["em_square", "ascent", "descent", "leading"],
+          "properties": {
+            "em_square": {"enum": [1024, 20480]},
+            "ascent": {"type": "integer", "minimum": 0, "maximum": 65535},
+            "descent": {"type": "integer", "minimum": 0, "maximum": 65535},
+            "leading": {"type": "integer", "minimum": -32768, "maximum": 32767}
+          }
+        },
+        "static_text_refs": {"type": "integer", "minimum": 0},
+        "edit_text_refs": {"type": "integer", "minimum": 0},
+        "format": {"const": "ttf"},
+        "file": {"type": "string", "pattern": "^[1-9][0-9]{0,4}\\.ttf(?![\\s\\S])"},
+        "sha256": {"$ref": "#/$defs/hash"},
+        "units_per_em": {"type": "integer", "minimum": 16, "maximum": 16384},
+        "codepoints": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "unmapped_codes": {
+          "description": "Codigos del tag desde U+0020 que el archivo exportado no asigna.",
+          "type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 32, "maximum": 65535}
+        },
+        "diagnostic": {"enum": ["unsupported_tag", "no_glyphs", "cmap_overflow"]}
+      },
+      "oneOf": [
+        {"required": ["diagnostic"],
+          "properties": {"file": false, "format": false, "sha256": false, "units_per_em": false, "codepoints": false, "unmapped_codes": false}},
+        {"required": ["file", "format", "sha256", "units_per_em", "codepoints", "unmapped_codes"],
+          "properties": {"tag": {"enum": ["DefineFont2", "DefineFont3"]}, "glyph_count": {"type": "integer", "minimum": 1}, "diagnostic": false}}
+      ]
+    }
+  }
+}

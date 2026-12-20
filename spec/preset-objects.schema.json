@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Objetos iniciales del editor v1 (orden de slot 1 a 30)",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "source_swf_sha256", "objects"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_swf_sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+    "objects": {"type": "array", "minItems": 30, "maxItems": 30, "items": {"$ref": "#/$defs/object"}}
+  },
+  "$defs": {
+    "rgb": {"type": "string", "minLength": 8, "maxLength": 8, "pattern": "^0x[0-9A-Fa-f]{6}$"},
+    "object": {
+      "type": "object", "additionalProperties": false,
+      "required": ["modelo", "color 1", "color 2", "color 3", "color 4", "intensidad del tinte", "RGB del tinte", "desplazamiento Y", "contorno", "sombra"],
+      "properties": {
+        "modelo": {"type": "integer", "minimum": 1, "maximum": 386},
+        "color 1": {"$ref": "#/$defs/rgb"}, "color 2": {"$ref": "#/$defs/rgb"},
+        "color 3": {"$ref": "#/$defs/rgb"}, "color 4": {"$ref": "#/$defs/rgb"},
+        "intensidad del tinte": {"type": "integer", "minimum": 0, "maximum": 20},
+        "RGB del tinte": {"$ref": "#/$defs/rgb"},
+        "desplazamiento Y": {"type": "integer", "minimum": -200, "maximum": 200},
+        "contorno": {"type": "integer", "minimum": 1, "maximum": 2},
+        "sombra": {"type": "integer", "minimum": 0, "maximum": 10}
+      }
+    }
+  }
+}

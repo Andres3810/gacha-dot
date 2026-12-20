@@ -1,0 +1,11 @@
+[package]
+name = "chara-compositor"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+chara-anim = { path = "../chara-anim" }
+chara-core.workspace = true

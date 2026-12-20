@@ -1,0 +1,60 @@
+# Units: stage layout, navigation and assets
+
+AIR 1.0.1 arm64-v8a SWF, SHA-256 `e593966fb0352765ede2dc534dd25fa8748737314092edcdf2edd1a59dc3bc37`. The stage is **900 x 500** at 24 fps. Coordinates are stage **registration points**, not bitmap corners. Pointer tables give registration points rounded to hundredths. Apply the tree's local matrices to the receiver rectangle. Do not infer a hitbox from visible pixels. See the [rules and fixtures](units-rules.md) and the [bundle contract](bundle-format.md#units).
+
+## Paths and stage composition
+
+`bottomselel_10870.frame1` subscribes `MOUSE_DOWN` in `unitsbt`, child 24589 to 69 depth of `ui.navigation` 25905. In Home the record is (322,60;467,15). `unitsbtx` selects 3; `menupickgo` visits the label `units`, **frame 21**. The same bar is placed in **32/37/40/43/46/47** (Fight Selector, History, Towers, Training and the two Shadow Displays). It's not in 84 sand or 90 results. No other direct entry was found to Units' label from an active combat handler. On the three Unit screens: `homebt` (depth 65) select 1 -> Home 11; `battlebt` (73) selects 5 -> selector 32, **no** the last stage visited. The inventory back buttons and pets return to 21.
+
+In the main snapshots there are **20, 19 and 16** occupants respectively, including five global ones. 21-25, 26-28 and 29-31 ranges do not contain additional subscreens: within each range the composition is maintained. In the table, `depth: ID (x;y)`; omitted transformations have linear identity part.
+
+| Frames | Private occupations, sorted by depth |
+|---|---|
+| 21-25, equipment (`frame21`, map 6) | 4: **28919** (451,35;253,10), plate; 291: **29044** (163,05;222,75), record; 372: **29082** (176,55;230,15), equipment and pet summary; 671: **29086** (552,45;100,25), indication; 674: **29089** (711,10;34,60), header; 812: **29195** (1013,75;307,65), improvements; 1072: **29255** (1129,65;269,70), illustration; 1093: **28654** (449,70;258,20), transition. |
+| 26-28, inventory (`frame26`, map 16) | 4: 28919, equal; 7: **29279** (205,50; 222,45), grid; 291: 29044, equal; 671: 29089, same record as 674 in 21; 812/1072/1093: same 29195/29255/28654 in 21. There's no second record tree or a team under the grid. |
+| 29-31, pets (`frame29`, map 6) | 4: **29280** (0;0), **leaf**; 5: **29323** (473,70;303,85), collection, leaf and training; 671: **29327** (1123;167,20), notice to choose a post; 675: **29330** (711,10;34,60), header. There is no Enhanc panel on this plane. |
+
+**Siblings shared in the three ranges:** 1: 28917 (449,05;298,95); 668: 28771 (712,70;36,80), uniform scale 50925/65536; 694: 24496 (-224,10;148,85); 696: 25905 (450,10;466,10); 774: 25541 (8;6,50); 4973: 28729 (1004,90;118,90); 5153: 28734 (1121;-74,75). Global: 5155: 24492 (1080,30;592,50); 5157: 24496 (-224,40;148,85); 5159: 24501 (985,60;611,55); 5163: 24505 (-89,30;252,45), scale 66672/65536; 5177: 24506 (0;0). Do not recenter displaced roots: there are children of windows placed with negative transfers. 29089/29330 headers: two type frames; the parent requests the variant 2 with language >=9. 29086 has three frames, not three interactive steps.
+
+## Team, grid and details
+
+**Equipment (29082:1).** Seven cards 28728 and their statistics, seven 24589 `partyunitbt1...7` receivers to 277 deps...289, step 2: X 253,25 / 352,50 / 451,65 / 550,90 / 650,15 / 749,30 / 848,55; Y 220,75. Choose place calls `unitupdate`, shows the 29081 marker (seven frames) and its `switchbt` 29080, local 3 depth. This one, not the card itself, opens `unitinfo` for `switchbta`. The button moves with the post. The **29074** Allied Formation Selector, anonymous to 256, has 4277 arrows to 17/19, (680,41;369,35)/(590,53;369,35). They change the training, not the inventory page. The summary `petinfo` **29068**, to 219, has 4277 to 32/34/36: next (333,80;358,20), previous (334,15;407,60), open Pets (251,80;383,75). `petrightbtx`/`petleftbtx` change pets equipment without leaving 21; `petcollectionbta` jumps to 29.
+
+**Detail (29044:1).** The tile is sibling to both grids, not a separate main frame. Portrait 25546 by ID, item, name, HP/ATK/DEF, stars, XP accumulated and remaining, active/passive thumbnails and cost MP. `unitupdate` reads the post; `leftunitupdate` the unit being inspected. If the position is empty do not draw another record for convenience. `enhancebt` 24589 to 78 (100,55;327,05) -> `enhancebtd`; `skillopen` 29043 to 80 uses **two** frames: your `skillbt` 24589 to 39 alternates the explanation with `skillbtd`. It moves as it opens. These listeners are installed in 21 on the shared record; 26 installs those on its grid, not a second set of listeners for the record.
+
+**Inventory (29279:1).** 12 cards per page, six columns in X 258,45 / 362,40 / 466,00 / 570,05 / 673,85 / 778,45 and two rows in Y 152,40 / 307,50. `unitbt1...12` are 24589. 6/12 positions appear late in the depth order, **no** at the end of the logical ID order. `unitbtNx` -> `unitupdate2`: ID = $12(p-1)+n$. `unitpageupdate` shows the position of the active team member and distinguishes non-selectable silhouetted record (`visible` and `mouseEnabled` of the receiver). Not compact absent or ordered by name, power, LB, level or pose. They are 23 pages (ordinary IDs 1...276), although the catalog has 277 rows. The initial branch for ID >=265 calculates `currentpick` by subtracting 264; for 277 gives 13, not a thirteenth card.
+
+* Arrows to 281/283: (864,60;275,40)/(864,60;124,25), circular round. In `unitnav` 29272: eight 24589 receivers, 15 deps...29, Y 408,65, jump to pages **1, 4, 7, 10, 13, 16, 19, 22**. They're shortcuts to element blocks, not arbitrary predicates on records. The last family occupies two pages and the other three pages each.
+* Select (`currentpick`) does not equip. `selectx` 29277 to 275, 13 frames, contains `addbt` 29276 to 3 changing positions. `unitpageupdate` requests the **31** frame when switching pages: do not manufacture 31 states or test player behavior out of range. `addbtf` -> `addunitx`; success returns to 21. Withdrawal `unitnav.removebt` 29262 to 3 (826,50;408,15), offered from 2; `backbt` to 269 (253,15;408) -> 21 not accepted.
+
+## Upgrade window and artwork
+
+**29195:1** rest; **:2** window open. There are three scenes: Enhance, Skill Up and Awakening coexist in this frame. `enhancescreen_11446.frame2` hides record and equipment/grilla and links the following controls to `MOUSE_DOWN`:
+
+| Action | ID and local depth | Recording on stage/effect |
+|---|---|---|
+| Improvement material 1/2/3 | 199 a 161/159/157 | (263,35 / 345,20 / 427,05;139,85); reserve one grade piece. |
+| Reset / confirm Enhance | 29144 a 167 / 29120 a 116 | (509,40;156) / (468,60;229,30). The button differs valid lot, empty and insufficient gold. |
+| Choose active/passive / confirm | 199 a 165/163 / 29127 a 129 | (646,45 / 797,50;266,75) / (805,20;443,95). Change the rate and range shown; separate confirmation. |
+| Awaken | 29109 a 75 | (468,55;444,15); stretch, three needs and gold. The eight 29151 indicators separate materials and gold for skill/awakening. |
+| See illustration / close improvements | 29177 a 249 / 24590 a 61 | (161,75;365,35) / (856,75;30,70). Close restores record and panel corresponding to map 6/16; recalculates and refreshes the bar. |
+
+29162/29169 to 231/236 have three states to block upgrade/awaken; 29173 to 241 covers the ability to the maximum. `updateall` derives the locks and visibility from the level/range. 29188 to 253/255/257 and 29194 to 259 are confirmations and level earned, not buttons, debits or new windows. LB fields show copies and 5 % per copy, not a LB button.
+
+**Illustration 29255**, already in `combat_secret`: `viewbtx` asks for its 2 frame; `closebt` 24590 to 5 (846,95;39,05), `fullbt` 24589 to 18 (843,65;459,30). Access to an external image does not include it in the bundle or credit offline availability. For 147 unit with DJ level >=100, the child 29254 enters the secret sequence. In **29254:291**, 4277 to 16/18: `runbtx` follows the output of the illustration; `fightbtx` calls for the secret combat transition. Do not simulate this access as an additional 32 button. [Condition and limits of the meeting](../engine/crates/chara-combat/).
+
+## Pet collection and team
+
+**29323:1** contains the large pet 2143, its level/bonus, totals, inventory and equipment. `frame29` starts on page 1 **with no post selected**. The 29327:2 notice about the collection is removed when choosing a post. It is not an additional stock or subscription. `petpartyx1...10` and `petx1...20` contain the `petbt` 24589 receiver of 29302 (depth 11 in record state). The ten posts are in Y 349,66 from X 276,35 to 819,70. The collection has two rows of ten, from X 232,54 to 862,09 in Y 124,86 and 208,51. `petpartyxNx` selects the destination and `petxNx` tries to add/exchange directly; there is no purchase confirmation. 29311 marks the inspected ID (151 states); 29322 marks the position (11 states); 29319 indicates the family.
+
+* **arrows page** 24589 to 445/447, (381,60;280,30)/(626,85;280,30). Eight circular pages per ID; 8 boxes are hidden on page 11-20. Common/special to 449/451 (761,55;280,50)/(851,30;280,50) jump to 1/7: **do not order by level**. $ID=20(p-1)+n$; 1-6 pages are common and 7-8 legendary.
+* Arrows from **** to 455/457, (874,80;349,40)/(221,95;349,40); six options. Change cleans the job selection. Back 24589 to 453 (44,35;97,75); remove 29262 to 459 (217,85;279,95), with standalone guard >=2. `displaypet`, `petpageupdate` and `petpartyupdate2` display stock and bonus; the record does not have receiver to raise a skill or level by paying.
+
+## Asset ownership and audio
+
+* `units` adds **ten previously absent tree roots**: `plate` 28919, `detail` 29044, `party` 29082, `hint` 29086, `heading` 29089, `enhance` 29195, `grid` 29279, `pets` 29323, `pet_notice` 29327 and `pet_heading` 29330. `pet_plate` 29280 is the only direct stage leaf. The junction reaches 982 different sprites: 922 were already in previous closures and 60 no. Being a new **role** does not turn all its content into exclusive art.
+* `arcade_menu` already has the 28917 background and 28728 thumbnails; `ui` provides 25905, 25541, 28654, 28729 and 28734. `screens` provides 28771 and 24496; `arcade_play`, 24492; `combat_ui`/`ui` already reaches 25546/28705 banks and 199/4277/24589/24590 receivers. `gacha` already reaches 28933 and 29018/29023/29028 skill symbols. `character`/`studio` achieve 2143. `combat_secret` owns the 29255 role. The other globals are not new roots of Unites.
+* `combat_data` is still the only catalogue of 277 records; `gacha_data` describes acquisition, not the price to improve. `units_data` exclusively provides numeric data on startup and progression. In the delta, `texts` solves **156** IDs: editable 99, static 46 and static 11 type 2. Of these, 128 did not appear in previous visual closures, but **all** were already in the text index. `fonts` resolves 17, 18, 20, 24499, 24513 and 24561. Zero rasterized texts and zero copies of sources or sounds.
+* [Audio inventory](audio-inventory.tsv): Entering 21, 26 or 29 does not select BGM; the previous channel is preserved (usually 30 when coming from Home). Do not confuse it with 65 draw. With SFX enabled, navigation below, position choice, computer arrows/page, family jumps, opening subpanel and its click confirmations when the handler asks use **80**. `unitbtNx` and `petxNx` do not request click by themselves. `enhancego` requests **51** if it raised the level; `skillbtx` and `awakengo`, 51 when running with balance. **52** is the level of combat results, not that of this panel. Close enhancements or illustration uses **29**; the Back Grid and Pets, 80. No unique music or SFX was identified to be extracted again.
+
+**UNVERIFIED:** animation and event timing in AIR, real hit-testing when overlapping two layers, behavior by forcing a 0 post or nonexistent frame, remote images, audible mixing, full dynamic translation and pixel parity. None of it is taken as a rule of progression.

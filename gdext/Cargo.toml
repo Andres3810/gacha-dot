@@ -1,0 +1,28 @@
+[package]
+name = "chara-gdext"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+repository = "https://github.com/Andres3810/gacha-dot"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+chara-combat = { path = "../engine/crates/chara-combat" }
+chara-core = { path = "../engine/crates/chara-core" }
+chara-gacha = { path = "../engine/crates/chara-gacha" }
+chara-compositor = { path = "../engine/crates/chara-compositor" }
+chara-minigames = { path = "../engine/crates/chara-minigames" }
+godot = { version = "=0.5.6", default-features = false, features = ["api-4-7"] }
+
+# Live preview evaluates v2 snapshots on the UI thread, including in the editor DLL.
+[profile.dev.package.chara-compositor]
+opt-level = 2
+
+[profile.dev.package.chara-anim]
+opt-level = 2
+
+[profile.dev.package.chara-core]
+opt-level = 2

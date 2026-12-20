@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/chara-core", "crates/chara-anim", "crates/chara-compositor", "crates/chara-cli", "crates/chara-minigames", "crates/chara-combat", "crates/chara-gacha"]
+resolver = "2"
+
+[workspace.package]
+license = "MPL-2.0"
+repository = "https://github.com/Andres3810/gacha-dot"
+
+[workspace.dependencies]
+chara-core = { path = "crates/chara-core" }

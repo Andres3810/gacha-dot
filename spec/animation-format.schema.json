@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OC animation clip v1 (seconds)",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "duration_sec", "fps_hint", "loop", "tracks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 128},
+    "duration_sec": {"type": "number", "minimum": 0.1, "maximum": 300},
+    "fps_hint": {"enum": [24, 30, 60]}, "loop": {"type": "boolean"},
+    "base_pose": {"type": ["integer", "null"], "minimum": 1, "maximum": 603},
+    "custom_regions": {"type":"array", "maxItems":32, "items":{"$ref":"#/$defs/region"}},
+    "tracks": {"type": "array", "maxItems": 66, "items": {"$ref": "#/$defs/track"}}
+  },
+  "$defs": {
+    "part": {"enum":["root","torso","head","eye_left","eye_right","pupil_left","pupil_right","eyebrow_left","eyebrow_right","mouth","blush","front_hair","rear_hair","back_hair","ponytail","ahoge","hat","glasses","arm_left","hand_left","prop_left","shield","arm_right","hand_right","prop_right","leg_left","foot_left","leg_right","foot_right","wings","cape","tail","shirt","skirt"]},
+    "point": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/px"}},
+    "region": {"type":"object","additionalProperties":false,"required":["region_id","name","parent_part","polygon","pivot","cut_parent"],"properties":{
+      "region_id":{"$ref":"#/properties/id","not":{"$ref":"#/$defs/part"}}, "name":{"$ref":"#/properties/name"}, "parent_part":{"$ref":"#/$defs/part"},
+      "polygon":{"type":"array","minItems":3,"maxItems":128,"uniqueItems":true,"items":{"$ref":"#/$defs/point"}},"pivot":{"$ref":"#/$defs/point"},"cut_parent":{"type":"boolean"}
+    }},
+    "key": {
+      "type": "object", "additionalProperties": false, "required": ["t", "v", "curve"],
+      "properties": {"t": {"type": "number", "minimum": 0, "maximum": 300}, "v": {}, "curve": {"enum": ["step", "linear", "ease_in", "ease_out", "ease_in_out"]}}
+    },
+    "keys": {"type": "array", "minItems": 1, "maxItems": 1024, "items": {"$ref": "#/$defs/key"}},
+    "px": {"type": "number", "minimum": -4096, "maximum": 4096},
+    "position": {"$ref": "#/$defs/keys", "items": {"properties": {"v": {"$ref": "#/$defs/px"}}}},
+    "angle": {"$ref": "#/$defs/keys", "items": {"properties": {"v": {"type": "number", "minimum": -3600, "maximum": 3600}}}},
+    "scale": {"$ref": "#/$defs/keys", "items": {"properties": {"v": {"type": "number", "minimum": -16, "maximum": 16}}}},
+    "alpha": {"$ref": "#/$defs/keys", "items": {"properties": {"v": {"type": "number", "minimum": 0, "maximum": 1}}}},
+    "frame": {"$ref": "#/$defs/keys", "items": {"properties": {"v": {"type": "integer", "minimum": 1, "maximum": 65535}, "curve": {"const": "step"}}}},
+    "visible": {"$ref": "#/$defs/keys", "items": {"properties": {"v": {"type": "boolean"}, "curve": {"const": "step"}}}},
+    "track": {
+      "type": "object", "additionalProperties": false, "required": ["part"],
+      "properties": {
+        "part": {"$ref":"#/properties/id"},
+        "pivot_offset": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/px"}},
+        "dx": {"$ref": "#/$defs/position"}, "dy": {"$ref": "#/$defs/position"}, "rot_deg": {"$ref": "#/$defs/angle"},
+        "scale_x": {"$ref": "#/$defs/scale"}, "scale_y": {"$ref": "#/$defs/scale"}, "alpha": {"$ref": "#/$defs/alpha"},
+        "visible": {"$ref": "#/$defs/visible"}, "eyes_frame": {"$ref": "#/$defs/frame"}, "mouth_frame": {"$ref": "#/$defs/frame"},
+        "hand_left_frame": {"$ref": "#/$defs/frame"}, "hand_right_frame": {"$ref": "#/$defs/frame"}
+      },
+      "anyOf": [{"required": ["dx"]}, {"required": ["dy"]}, {"required": ["rot_deg"]}, {"required": ["scale_x"]}, {"required": ["scale_y"]}, {"required": ["alpha"]}, {"required": ["visible"]}, {"required": ["eyes_frame"]}, {"required": ["mouth_frame"]}, {"required": ["hand_left_frame"]}, {"required": ["hand_right_frame"]}],
+      "allOf": [
+        {"if": {"anyOf": [{"required": ["eyes_frame"]}, {"required": ["mouth_frame"]}]}, "then": {"properties": {"part": {"const": "head"}}}},
+        {"if": {"required": ["hand_left_frame"]}, "then": {"properties": {"part": {"const": "hand_left"}}}},
+        {"if": {"required": ["hand_right_frame"]}, "then": {"properties": {"part": {"const": "hand_right"}}}}
+      ]
+    }
+  }
+}

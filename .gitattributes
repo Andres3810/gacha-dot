@@ -1,0 +1,6 @@
+scripts/pre-commit text eol=lf
+LICENSE text eol=lf
+# The news feed is verified byte-for-byte against exported packages.
+viewer/data/news.json -text
+# A trailing tab represents an empty final column, not padding.
+spec/*.tsv whitespace=-blank-at-eol

@@ -1,0 +1,5 @@
+[
+  {"id":"first-id","date":"2024-02-29","en":{"tag":"Note","title":"Leap day","summary":"Earlier entry","body":"February has a day to spare."},"es":{"tag":"Nota","title":"Día bisiesto","summary":"Entrada anterior","body":"Febrero tiene un día más."}},
+  {"id":"violet","date":"2026-12-09","en":{"tag":"Colour","title":"Violet ink","summary":"Second on the list","body":"Violet ink dries here."},"es":{"tag":"Color","title":"Tinta violeta","summary":"Segunda de la lista","body":"Aquí se seca la tinta violeta."}},
+  {"id":"amber","date":"2026-12-09","en":{"tag":"Diary","title":"Amber paper","summary":"First on the list","body":"A small sheet of amber paper."},"es":{"tag":"Diario","title":"Papel ámbar","summary":"Primera de la lista","body":"Una pequeña hoja de papel ámbar."}}
+]

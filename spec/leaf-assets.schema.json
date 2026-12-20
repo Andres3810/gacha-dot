@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Indice de hojas rasterizadas v1",
+  "description": "Una definicion por CharacterID decimal canonico, sin frame. assets y unsupported son disjuntos y cubren exactamente los IDs solicitados. PNG local con alfa, sin recorte posterior ni tinte de instancia. Densidad d = scale para shape, 1 para bitmap nativo. Tamano del PNG: ceil(width*d) x ceil(height*d) texeles. La caja y el offset siempre estan en pixeles locales 1x. Para un punto u en texeles desde la esquina superior izquierda del PNG: mundo = M_DrawList * (offset + u/d). No estirar al bound fraccionario, dividir la matriz por 20 ni sumar el pivote del selector.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "swfSha256", "assets", "unsupported"],
+  "properties": {
+    "schemaVersion": {"type": "integer", "const": 1},
+    "scale": {"type": "number", "exclusiveMinimum": 0, "default": 1.0, "description": "Densidad de rasterizacion vectorial; si se omite, 1.0. No amplia los bitmaps."},
+    "swfSha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-fA-F]{64}$"},
+    "assets": {
+      "type": "object", "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/asset"}
+    },
+    "unsupported": {
+      "type": "object", "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*(?![\\s\\S])", "examples": ["DefineEditText"]}
+    }
+  },
+  "$defs": {
+    "id": {
+      "description": "CharacterID UI16 positivo (1..65535), sin signo ni ceros iniciales.",
+      "type": "string", "pattern": "^(?:[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(?![\\s\\S])"
+    },
+    "asset": {
+      "description": "Para shapes: (offset_x,offset_y,width,height) = (Xmin/20,Ymin/20,(Xmax-Xmin)/20,(Ymax-Ymin)/20) de ShapeBounds. Para bitmaps nativos: (0,0,imgWidth,imgHeight).",
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "png", "offset_x", "offset_y", "width", "height"],
+      "properties": {
+        "type": {"enum": ["shape", "bitmap"]},
+        "png": {
+          "description": "Ruta PNG o WebP relativa al indice, sin segmentos . o ..; la clave historica png se conserva. El extractor escribe leaves/<CharacterID>.png.",
+          "type": "string", "pattern": "^(?:[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*/)*[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*\\.(?:png|webp)(?![\\s\\S])"
+        },
+        "offset_x": {"type": "number"}, "offset_y": {"type": "number"},
+        "width": {"type": "number", "exclusiveMinimum": 0}, "height": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "if": {"properties": {"type": {"const": "bitmap"}}},
+      "then": {"properties": {"offset_x": {"const": 0}, "offset_y": {"const": 0}, "width": {"type": "integer"}, "height": {"type": "integer"}}}
+    }
+  }
+}
