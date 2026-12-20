@@ -12,8 +12,10 @@ verify Xcode linkage or installation on a device.
    and [local assembler](../scripts/bundle_ios_ipa.py) together. The manual
    workflow must exist on the default branch of `Andres3810/gacha-dot` before
    GitHub will dispatch it. Select **Actions > iOS clean arm64 > Run workflow**
-   and choose the reviewed ref containing the complete changes. There are no
-   inputs, credentials, data downloads or automatic releases. Only public source
+   and choose the reviewed ref containing the complete changes. Do not use
+   [Re-run jobs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)
+   for a fix: it reuses the failed SHA. There are no workflow inputs, signing
+   credentials, game data downloads or automatic releases. Only public source
    and the clean archive belong on GitHub.
 2. Check the commit, macos-15 arm64, Xcode 26.3, iPhoneOS SDK, Rust 1.100.1,
    engine tests and both SHA-256 checks against the official
@@ -53,6 +55,60 @@ verify Xcode linkage or installation on a device.
    `SHA256SUMS.txt` with the log from that exact trusted run. Expect only
    `gachadot-ios-clean.ipa` and the checksums. An upload is not evidence of
    successful runtime registration or compatibility with a particular signer.
+
+## Pipeline audit — 2026-12-20, `aa687b3`
+
+**What failed.** The supplied run passed 320 Rust tests, checked all three
+Godot hashes, exported 301 main PCK entries and reported `BUILD SUCCEEDED`.
+The static initializer, device architecture and dependency checks passed.
+`verify()` then rejected a credential marker before the clean checksum or
+upload. The old exception named neither the member nor the pattern. It does
+not prove a secret was present or identify the exact bytes in that IPA.
+
+**Reproduction.** The two [release asset digests](https://api.github.com/repos/godotengine/godot-builds/releases/tags/4.7.2-stable)
+match the pins. In the SHA-256-verified `ios.zip` above, the old pattern
+matched seven times in the release `ios-arm64/libgodot.a` and zero times in
+its MoltenVK counterpart. All seven were C string literals from mbedTLS:
+four [parser delimiters](https://github.com/godotengine/godot/blob/4.7.2-stable/thirdparty/mbedtls/library/pk_internal.h)
+and three [writer delimiters with LF](https://github.com/godotengine/godot/blob/4.7.2-stable/thirdparty/mbedtls/library/pkwrite.c).
+A [PEM boundary](https://www.rfc-editor.org/rfc/rfc7468#section-2) is not a key.
+A non-runnable arm64 Mach-O fixture linked with LLD from those two objects
+reproduced the seven hits and passed the corrected scanner. This was not an
+Xcode app build. Apple commands and Unix metadata were simulated for the
+Windows packaging rehearsal, with synthetic resources and sidecar only.
+
+**Guardrails and remaining checks.**
+
+- The sparse checkout includes [archive regression tests](../scripts/test_ios_ipa.py)
+  and the assembler for synthetic fixtures only. Run them before Cargo and
+  template downloads. Scan staged viewer inputs before script compilation and
+  each clean ZIP member after decompression. Only accept the seven known
+  NUL-terminated delimiter forms as entire strings inside the executable's
+  bounded `__TEXT,__cstring` [Mach-O section](https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h).
+  Continue scanning after each one. Keys with bodies, unfamiliar markers,
+  resource markers and GitHub token patterns still block publication. Report
+  the member, category and offset, not the matched bytes or the full plist.
+  This is a marker check, not a general secret detector.
+- [GitHub's arm64 image](https://github.com/actions/runner-images/blob/main/images/macos/macos-15-arm64-Readme.md)
+  includes Xcode 26.3 (17C529), not necessarily as default. Its iOS 26.2 SDK
+  and 15.0 target are consistent with [Apple's matrix](https://developer.apple.com/xcode/system-requirements).
+  Requalify the runner before [macOS 15 retirement](https://github.com/actions/runner-images/issues/15456)
+  (deprecation August 2, retirement November 29, 2027). Do not silently fall
+  back to the default Xcode or a [Rust simulator target](https://doc.rust-lang.org/rustc/platform-support/apple-ios.html).
+- The [iOS exporter](https://github.com/godotengine/godot/blob/4.7.2-stable/platform/ios/export/export_plugin.cpp)
+  reads the obsolete splash `fullsize` setting in automatic mode. Explicit
+  Center preserves the previous no-logo result. Strip only empty camera,
+  microphone and photo usage descriptions from generated plist/strings; add
+  meaningful descriptions before using those APIs. The generated `dummy.h`
+  pragma, skipped AppIntents extraction and ignored duplicate `-lSystem` were
+  nonfatal. Preserve [Rust's native library order](https://doc.rust-lang.org/rustc/command-line-arguments/print-options.html#native-static-libs).
+- On a fresh dispatch require the post-ZIP `IPA members` and `Clean bytes`
+  lines, a successful checksum recheck and exactly two uploaded files.
+  [The pinned upload action](https://github.com/actions/upload-artifact/blob/cf430e030ddbb5b0abf93d22962f4752f3646cd9/src/upload/upload-artifact.ts)
+  fails on **zero** matches, not one missing input. Only promote the candidate
+  directory after verification and checksum creation. The outer artifact
+  digest is not the IPA digest. Real upload, authorized HD assembly, signing
+  and device startup still require separate verification.
 
 ## Scope and verification requirements
 
@@ -174,7 +230,7 @@ descriptor only. Never ship the host binary.
    `xcrun dyld_info -exports` must list it. The archive-only bitcode option
    does not apply here.
 4. On iOS, [navigation.gd](../viewer/hub/navigation.gd) `load_native_if_present`
-   relies on static registration. It neither probes the XCFramework as a file
+   relies on [Godot's static registration and RTLD_SELF lookup](https://github.com/godotengine/godot/blob/4.7.2-stable/drivers/apple_embedded/os_apple_embedded.mm). It neither probes the XCFramework as a file
    nor loads it dynamically. [title.gd](../viewer/title/title.gd) checks
    `native_ready()` at startup to distinguish missing classes from missing data.
 5. Require `ClassDB.can_instantiate` and construction of all nine classes:
@@ -259,13 +315,17 @@ engine revision. No Windows release container is a template.
   or paid provisioning may be necessary for this route; if mandatory, report a
   blocker rather than putting credentials in the workflow.
 - Use the [builder's Xcode invocation](../scripts/build_ios.py) with the
-  `GachaDot` scheme, `Release`, `-sdk iphoneos -arch arm64`, `ONLY_ACTIVE_ARCH=NO`,
-  `CODE_SIGNING_ALLOWED=NO` and `CODE_SIGNING_REQUIRED=NO`. Build the unsigned
-  app directly rather than exporting a signed archive.
+  `GachaDot` scheme, `Release`, [explicit device destination](https://developer.apple.com/documentation/xcode/creating-a-multiplatform-binary-framework-bundle)
+  `-destination generic/platform=iOS`, `ARCHS=arm64`, `ONLY_ACTIVE_ARCH=NO`,
+  `DEAD_CODE_STRIPPING=YES`, `CODE_SIGNING_ALLOWED=NO` and
+  `CODE_SIGNING_REQUIRED=NO`. Check the effective `iphoneos` platform and both
+  initializer flags. Build the unsigned app directly rather than exporting a
+  signed archive.
 
 - Resolve `TARGET_BUILD_DIR` plus `WRAPPER_NAME`; require one `GachaDot.app`.
   Check the device executable, dependencies and per-binary minimum OS with
-  `file`, `lipo`, `otool` and the decoded `Info.plist` with `plutil`. Verify
+  `file`, `lipo`, `otool`, `plutil -lint` and the decoded `Info.plist` with
+  Python `plistlib`. Verify
   the app contains neither development artifacts nor the static archive,
   XCFramework, host libraries or unnecessary frameworks. Remove stale signing
   directories and provisioning files in staging. Inspect all Mach-O signatures,

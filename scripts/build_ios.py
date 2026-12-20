@@ -9,7 +9,8 @@ import shutil
 import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from ios_archive import EXE, MAIN, MIB, MIN_IOS, PUBLIC, ROOT, check_main, checksum, require, seal, sha, verify
+from ios_archive import (EXE, MAIN, MIB, MIN_IOS, PUBLIC, ROOT, check_credentials, check_main,
+                         checksum, packed_version, require, seal, sha, verify)
 
 ENTRY = '_gdext_rust_init'
 LIB = 'libchara_gdext.a'
@@ -21,6 +22,7 @@ def run(*args):
 
 def stage(work):
     project = work / 'viewer'
+    project.mkdir()
     source = ROOT / 'viewer'
     inputs = PUBLIC | {'project.godot', 'export_presets.cfg', 'native/chara.gdextension',
                        'addons/embedded_data/plugin.cfg', 'addons/embedded_data/ios_icon.svg'}
@@ -34,7 +36,9 @@ def stage(work):
             continue
         dest = project / rel
         dest.parent.mkdir(exist_ok=True, parents=True)
-        shutil.copyfile(path, dest)
+        data = path.read_bytes()
+        check_credentials(rel.as_posix(), data)
+        dest.write_bytes(data)
     # Godot checks for a nonempty team even for project-only export. This is
     # not a team ID. Remove the sentinel from the generated project before Xcode.
     preset = project / 'export_presets.cfg'
@@ -53,8 +57,8 @@ def xcframework(project):
     require(ENTRY in run('xcrun', 'nm', '--no-llvm-bc', '-gU', archive).split(), 'Missing Rust initializer')
     commands = run('xcrun', 'otool', '-l', archive)
     require('__mod_init_func' in commands, 'Missing Rust registration constructors')
-    versions = set(re.findall(r'\bminos (\d+\.\d+)', commands))
-    require(MIN_IOS in versions and all(float(v) <= float(MIN_IOS) for v in versions), 'Bad Rust deployment target')
+    versions = set(re.findall(r'\bminos\s+(\d+\.\d+(?:\.\d+)?)', commands))
+    require(versions and max(map(packed_version, versions)) == packed_version(MIN_IOS), 'Bad Rust deployment target')
     print('Rust archive minimum OS versions:', sorted(versions))
     framework = project / 'native/ios/Chara.xcframework'
     framework.parent.mkdir()
@@ -70,6 +74,21 @@ def xcframework(project):
     plist.write_bytes(plistlib.dumps(metadata))
     print('Chara.xcframework:', library, 'entry:', ENTRY)
     return archive
+
+
+def remove_empty_usage_descriptions(product):
+    # Godot emits empty placeholders even when the app uses none of these APIs.
+    keys = ('NSCameraUsageDescription', 'NSMicrophoneUsageDescription', 'NSPhotoLibraryUsageDescription')
+    plist = product / 'GachaDot-Info.plist'
+    info = plistlib.loads(plist.read_bytes())
+    for key in keys:
+        if info.get(key) == '':
+            del info[key]
+    plist.write_bytes(plistlib.dumps(info, sort_keys=False))
+    for strings in product.glob('*.lproj/InfoPlist.strings'):
+        text = strings.read_text(encoding='utf-8')
+        text = re.sub(r'(?m)^(?:' + '|'.join(keys) + r')\s*=\s*"";', '', text)
+        strings.write_text(text, encoding='utf-8')
 
 
 def export(editor, project, out):
@@ -93,6 +112,7 @@ def export(editor, project, out):
     text = text.replace('-Wl,-U,' + ENTRY, '-Wl,-u,' + ENTRY)
     require('-Wl,-u,' + ENTRY in text, 'Missing static link flag')
     pbx.write_text(text, encoding='utf-8')
+    remove_empty_usage_descriptions(out / 'GachaDot')
     print('Exported main PCK entries:', check_main((out / 'GachaDot.pck').read_bytes()))
     return pbx.parent
 
@@ -107,7 +127,8 @@ def build(work, project, archive):
     # Export only the initializer for RTLD_SELF. Exporting every global keeps
     # unused SDL functions with unresolved platform references in libgodot.a.
     flags = f'$(inherited) -Wl,-exported_symbol,{ENTRY} {native[1]}'
-    args = ['xcodebuild', '-project', project, '-scheme', 'GachaDot', '-sdk', 'iphoneos', '-arch', 'arm64',
+    args = ['xcodebuild', '-project', project, '-scheme', 'GachaDot', '-destination', 'generic/platform=iOS',
+            'ARCHS=arm64', 'DEAD_CODE_STRIPPING=YES',
             '-configuration', 'Release', '-derivedDataPath', work / 'derived',
             'CODE_SIGNING_ALLOWED=NO', 'CODE_SIGNING_REQUIRED=NO', 'CODE_SIGN_IDENTITY=', 'DEVELOPMENT_TEAM=',
             'CODE_SIGN_ENTITLEMENTS=', 'ONLY_ACTIVE_ARCH=NO', 'IPHONEOS_DEPLOYMENT_TARGET=' + MIN_IOS,
@@ -115,8 +136,13 @@ def build(work, project, archive):
     settings, = [s['buildSettings'] for s in json.loads(run(*args, '-showBuildSettings', '-json'))
                  if s['target'] == 'GachaDot']
     for key, value in {'ARCHS': 'arm64', 'PLATFORM_NAME': 'iphoneos', 'IPHONEOS_DEPLOYMENT_TARGET': MIN_IOS,
-                       'CODE_SIGNING_ALLOWED': 'NO', 'TARGETED_DEVICE_FAMILY': '1,2', 'WRAPPER_NAME': 'GachaDot.app'}.items():
+                       'CODE_SIGNING_ALLOWED': 'NO', 'CODE_SIGNING_REQUIRED': 'NO', 'DEAD_CODE_STRIPPING': 'YES',
+                       'TARGETED_DEVICE_FAMILY': '1,2', 'WRAPPER_NAME': 'GachaDot.app',
+                       'PRODUCT_BUNDLE_IDENTIFIER': 'com.gachadot.app'}.items():
         require(settings[key].replace(' ', '') == value, 'Unexpected Xcode setting: ' + key)
+    effective = settings['OTHER_LDFLAGS']
+    require('-Wl,-u,' + ENTRY in effective and '-Wl,-exported_symbol,' + ENTRY in effective
+            and '-export_dynamic' not in effective, 'Unexpected static link flags')
     print('Device settings verified, linker flags:', flags, flush=True)
     subprocess.run([*args, 'build'], check=True)
     link = (work / 'link.map').read_text(errors='replace')
@@ -142,8 +168,8 @@ def package(work, app, main_pack):
             'Unexpected dynamic dependency')
     require('OpenGLES.framework/' in deps, 'Template lacks the required Apple OpenGL ES driver')
     print(deps, '\nVerified static', ENTRY, 'and no embedded frameworks')
-    print(run('plutil', '-p', app / 'Info.plist'))
-    dest = work / 'verified'
+    print(run('plutil', '-lint', app / 'Info.plist'))
+    dest = work / 'candidate'
     dest.mkdir()
     ipa = dest / 'gachadot-ios-clean.ipa'
     with ZipFile(ipa, 'x', allowZip64=False) as z:
@@ -159,6 +185,7 @@ def package(work, app, main_pack):
     require(members[MAIN][0] == sha(main_pack) and members[EXE][0] == sha(exe), 'Archive changed resources')
     print('Clean bytes:', ipa.stat().st_size)
     checksum(ipa)
+    dest.rename(work / 'verified')
 
 
 def main():

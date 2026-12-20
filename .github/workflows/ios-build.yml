@@ -29,6 +29,8 @@ jobs:
             /gdext/src/**/*.rs
             /scripts/build_ios.py
             /scripts/ios_archive.py
+            /scripts/bundle_ios_ipa.py
+            /scripts/test_ios_ipa.py
             /viewer/project.godot
             /viewer/export_presets.cfg
             /viewer/native/chara.gdextension
@@ -48,15 +50,20 @@ jobs:
           set -euo pipefail
           echo "$GITHUB_SHA $(uname -m)"
           test "$(uname -m)" = arm64
-          for tool in xcodebuild xcrun rustup python3 zip unzip curl shasum codesign; do command -v "$tool"; done
+          test -d "$DEVELOPER_DIR"
+          for tool in xcodebuild xcrun rustup python3 unzip curl shasum codesign file plutil; do command -v "$tool"; done
+          for tool in lipo nm otool dyld_info; do xcrun --find "$tool"; done
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
           python3 --version
+          python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else "Python 3.12+ required")'
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
           rustup target add aarch64-apple-ios
           rustc -Vv
           test "$(rustc --target aarch64-apple-ios --print deployment-target)" = "IPHONEOS_DEPLOYMENT_TARGET=$IPHONEOS_DEPLOYMENT_TARGET"
           cargo -V
+      - name: Test unsigned IPA checks and synthetic sidecar round trip
+        run: python3 scripts/test_ios_ipa.py -b
       - name: Test engine and cross-compile arm64 libraries
         run: |
           set -euo pipefail
@@ -85,7 +92,14 @@ jobs:
           echo "fd3280d10dc75356dded006f6f8813f40a5aebd32d128592b781256d8ffbdff4  $templates/ios.zip" | shasum -a 256 -c -
           test "$(Godot.app/Contents/MacOS/Godot --version)" = '4.7.2.stable.official.ed1daf0bf'
       - name: Create Chara.xcframework, export Xcode, link unsigned and audit Payload
-        run: python3 scripts/build_ios.py
+        run: python3 -u scripts/build_ios.py
+      - name: Check both upload inputs and the IPA digest
+        working-directory: ${{ runner.temp }}/verified
+        run: |
+          set -euo pipefail
+          test -s gachadot-ios-clean.ipa
+          test -s SHA256SUMS.txt
+          shasum -a 256 -c SHA256SUMS.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: gachadot-ios-clean
