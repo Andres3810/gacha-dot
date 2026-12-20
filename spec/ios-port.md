@@ -164,10 +164,15 @@ descriptor only. Never ship the host binary.
    `BinaryPath` to identify static slices. The builder sets it to the archive
    name if absent and rejects a conflicting value. Link the archive once;
    do not embed, sign or copy it as an app resource.
-3. Verify the generated callback, `-Wl,-u,_gdext_rust_init`, the link map
-   and `-Wl,-export_dynamic`. On the final executable, `xcrun nm -gU` must
-   find exactly one `_gdext_rust_init` definition and `xcrun dyld_info -exports`
-   must list it. The archive-only bitcode option does not apply here.
+3. Verify the generated callback and link map. `-Wl,-u,_gdext_rust_init`
+   requires the initializer at link time. `-Wl,-exported_symbol,_gdext_rust_init`
+   makes it visible to `RTLD_SELF` while allowing `-dead_strip` to discard
+   unused functions. Do not use `-export_dynamic`: it retains `SDL_IsTV` and
+   `SDL_IsTablet` in the Godot 4.7.2 arm64 archive, which references but does
+   not define `SDL_IsAppleTV` and `SDL_IsIPad`. On the final executable,
+   `xcrun nm -gU` must find exactly one `_gdext_rust_init` definition and
+   `xcrun dyld_info -exports` must list it. The archive-only bitcode option
+   does not apply here.
 4. On iOS, [navigation.gd](../viewer/hub/navigation.gd) `load_native_if_present`
    relies on static registration. It neither probes the XCFramework as a file
    nor loads it dynamically. [title.gd](../viewer/title/title.gd) checks

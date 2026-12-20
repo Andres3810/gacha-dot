@@ -104,9 +104,9 @@ def build(work, project, archive):
     require('GachaDot' in schemes, 'Missing GachaDot scheme')
     native = re.search(r'native-static-libs: (.+)', (work / 'static.log').read_text())
     require(native and re.fullmatch(r'[A-Za-z0-9_. -]+', native[1]), 'Missing Rust system link flags')
-    # One codegen unit keeps the registration constructors with the referenced
-    # entry. Let Xcode link the XCFramework once; export the entry for RTLD_SELF.
-    flags = f'$(inherited) -Wl,-export_dynamic {native[1]}'
+    # Export only the initializer for RTLD_SELF. Exporting every global keeps
+    # unused SDL functions with unresolved platform references in libgodot.a.
+    flags = f'$(inherited) -Wl,-exported_symbol,{ENTRY} {native[1]}'
     args = ['xcodebuild', '-project', project, '-scheme', 'GachaDot', '-sdk', 'iphoneos', '-arch', 'arm64',
             '-configuration', 'Release', '-derivedDataPath', work / 'derived',
             'CODE_SIGNING_ALLOWED=NO', 'CODE_SIGNING_REQUIRED=NO', 'CODE_SIGN_IDENTITY=', 'DEVELOPMENT_TEAM=',
