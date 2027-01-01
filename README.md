@@ -1,6 +1,8 @@
 # Gacha Dot
 
-Gacha Dot is an unofficial port of Gacha Club to Godot 4.7.2 and Rust. It runs natively on Windows x64 and Android `arm64-v8a`, with an experimental iOS build. The repository contains no game content: you extract the assets locally from your own copy of the official Android app.
+[Website](https://gachadot.xyz/) · [Issues](https://github.com/Andres3810/gacha-dot/issues) · [Community](https://discord.gg/3cpsU6Uftq)
+
+Gacha Dot is an unofficial port of Gacha Club to Godot 4.7.2 and Rust. It builds natively for Windows x64 and Android `arm64-v8a`, with an experimental iOS build. The repository contains no game content: you extract the assets locally from your own copy of the official Android app.
 
 Gacha Dot is not affiliated with, endorsed by or supported by Lunime.
 
@@ -142,15 +144,9 @@ Reliability safeguards:
 
 ## Distribution
 
-Official Gacha Dot builds are published only on the [Releases page](https://github.com/Andres3810/gacha-dot/releases) of [Andres3810/gacha-dot](https://github.com/Andres3810/gacha-dot). Each release lists a SHA-256 checksum for every file. Verify the checksum before running a build.
+This repository is the technical reference for Gacha Dot: source code, specifications, build instructions and the [issue tracker](https://github.com/Andres3810/gacha-dot/issues). The [project website](https://gachadot.xyz/) is its information page.
 
-Official builds contain only Gacha Dot code and the Godot runtime. They never include Gacha Club art, audio, fonts, text or data. Any build that bundles game assets, or that is offered elsewhere, is not an official release. Do not redistribute your extracted bundle or a build that contains it.
-
-| Platform | Official artifact |
-|---|---|
-| Windows x64 | Executable, PCK and `chara_gdext.dll`, kept in one folder |
-| Android `arm64-v8a` | Signed APK. Updates are signed with the same key. |
-| iOS arm64 | Unsigned IPA produced by the iOS workflow. You sign it yourself. |
+The [Releases page](https://github.com/Andres3810/gacha-dot/releases) offers builds without game content for Windows x64, Android `arm64-v8a` and iOS, with SHA-256 checksums in `SHA256SUMS.txt`. They need an asset bundle that you [extract yourself](#extract-your-asset-bundle). You can also [build Gacha Dot from source](#building-from-source).
 
 ## Known limitations
 
@@ -158,7 +154,7 @@ Official builds contain only Gacha Dot code and the Godot runtime. They never in
 
 | | Windows x64 | Android `arm64-v8a` | iOS arm64 |
 |---|---|---|---|
-| Status | Main target | Supported | Experimental |
+| Status | Main target | Not yet tested on a physical device | Experimental |
 | Rendering | Compatibility renderer over ANGLE/Direct3D 11 | OpenGL ES 3 | OpenGL ES 3 |
 | Bundle location | Any folder you select | A folder the app can read | Files app or an optional local data pack |
 | Frame rate unlock and Render Profiler | Available | Not available | Not available |
@@ -222,7 +218,7 @@ When documenting original behavior in `spec/`, describe it in your own words and
 | Material | Owner | Terms |
 |---|---|---|
 | Gacha Dot source code, specifications, tests and scripts | Gacha Dot contributors | [Mozilla Public License 2.0](LICENSE) |
-| Gacha Club, including its characters, art, audio, text, names and logos | Lunime | Not licensed by this project and not included in this repository or its releases |
+| Gacha Club, including its characters, art, audio, text, names and logos | Lunime | Not licensed by this project and not included in this repository |
 | Your extracted bundle | Derived from your copy of Gacha Club; Lunime's rights apply | For your own use only. Do not redistribute it. |
 | Godot Engine, included in exported builds | Godot Engine contributors | MIT License, plus the licenses of its third-party components |
 | `godot` Rust crate and the bridge's other dependencies | Their respective authors | The licenses listed for each package in [gdext/Cargo.lock](gdext/Cargo.lock) |
