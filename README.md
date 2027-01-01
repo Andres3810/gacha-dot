@@ -1,31 +1,53 @@
 # Gacha Dot
 
-Gacha Dot is an independent reimplementation of Gacha Club that runs on a local asset bundle extracted from your own APK.
+Gacha Dot is an unofficial port of Gacha Club to Godot 4.7.2 and Rust. It runs natively on Windows x64 and Android `arm64-v8a`, with an experimental iOS build. The repository contains no game content: you extract the assets locally from your own copy of the official Android app.
 
-## TL;DR
+Gacha Dot is not affiliated with, endorsed by or supported by Lunime.
 
-- Godot 4.7.2 runs the interface. The Rust game engine has no external dependencies.
-- Extract the assets locally from an official APK you own. No game assets are included here.
-- The native release targets are Windows x64 and Android `arm64-v8a`.
-- Install JSON mods and custom media in the `gachadot` user data folder.
-- The source code is licensed under MPL-2.0.
+## Project purpose
 
-## Overview
+Gacha Club ships as an Adobe AIR application: a SWF movie inside the APK, executed by the AIR runtime. Gacha Dot reimplements its character, editor and game logic as native code so it can be studied, tested and extended without that runtime. The project addresses these problems:
 
-Home, Character Customizer and Studio share the same character slots. Gacha draws feed the collection used by Units and Battle. Mini Games share rewards with the profile, and Options controls display, audio and input preferences. These are local implementations of the original workflows, not connections to the original game's services.
+- **Runtime dependency.** The port does not need Flash Player or AIR. Rules run in a Rust engine, and Godot draws the result.
+- **Resolution.** The extractor can rasterize vector art at 2x, so the interface and characters stay sharp on high-density screens. Bitmaps keep their native size.
+- **Undocumented formats.** The local save format, offline character codes, layer tree, color transforms and game rules are written down as schemas and specifications in [spec/](spec/).
+- **Save and code defects.** The original loader loses the customizations of reserves 6 and 60–69, writes field 20 to a different target when importing a code, and can save a temporary map pose. The engine's `Legacy` mode reproduces this behavior for compatibility. `Strict` mode fixes it and rejects data it cannot represent without altering the original. See [save-format.md](spec/save-format.md) and [code-format.md](spec/code-format.md).
+- **Extensibility.** Gacha Dot adds folder-based mods, imported music and backgrounds, PNG sequence export and an optional OC Animator.
 
-At 2x density, the extractor renders vector shapes at twice their original resolution and keeps bitmaps at their native size. On PC you can unlock the frame rate and use the Render Profiler to inspect frame times. Options > Advanced lets you enable Sandbox or experimental tools such as the OC Animator. Neither is required for normal play.
+Home, Character Customizer and Studio share ten character slots. Gacha draws feed the collection used by Units and Battle, and the four Mini Games share rewards with the profile. All of this runs locally. Gacha Dot does not connect to the original game's services.
 
-## Architecture
+## Technical architecture
 
-- [engine](engine/): Rust crates for character state, composition, animation, combat, draws and mini games, plus a command line tool.
-- [gdext](gdext/): the native Godot bridge. Unlike the engine, it uses the `godot` Rust crate and its dependencies.
-- [viewer](viewer/): Godot project, scenes, input, storage, asset loading and export presets.
-- [extractor](extractor/): reads an AIR APK with FFDec and writes the local bundle used by the viewer.
-- [scripts](scripts/): packaging and repository checks.
-- [spec](spec/): file format schemas, control tables and technical specifications.
+```mermaid
+flowchart LR
+  APK[Your official APK] --> X[extractor]
+  X --> B[Local bundle<br/>trees, images, audio, fonts, data]
+  B --> V[viewer<br/>Godot scenes]
+  V <--> G[gdext bridge]
+  G <--> E[engine<br/>Rust crates]
+  E -->|DrawList| V
+```
 
-## Requirements & Building from Source
+The extractor turns your APK into a local bundle once. At runtime the viewer loads that bundle, sends state and input to the engine through the bridge, and draws the DrawList the engine returns.
+
+| Component | Responsibility |
+|---|---|
+| [engine/](engine/) | Rust workspace with no external dependencies. It has no filesystem access, clock or renderer; the host supplies data, input and random draws. |
+| `chara-core` | Character state for the ten slots and 90 reserves, the 445 character fields, local save and offline code codecs, `Strict`/`Legacy` policies and the mod catalog. |
+| `chara-compositor` | Evaluates layer trees and placement history into a flat, Z-ordered DrawList with world matrices, RGBA transforms and mask groups. |
+| `chara-anim` | OC animation clips measured in seconds. |
+| `chara-combat` | Deterministic battle rules: formation, stats, waves, effects, modes, campaign and profile writes. |
+| `chara-gacha` | Bundle-driven draw resolution. All changes are staged before the first reveal. |
+| `chara-minigames` | Rules, scoring and reward settlement for the four Mini Games. |
+| `chara-cli` | Host-side tool to validate layer trees and export DrawLists as JSON. It is not part of the app. |
+| [gdext/](gdext/) | Native Godot bridge built with the `godot` Rust crate. It registers nine classes: `CharaEngine`, `CharaEditorSession`, `CombatSession`, `GachaSession`, `UnitsSession` and one session per Mini Game. |
+| [viewer/](viewer/) | Godot project: scenes, input, rendering, bundle loading, local storage, English and Spanish UI, and export presets. |
+| [extractor/](extractor/) | Python tool that reads an AIR APK with FFDec and writes the local bundle. It checks the source hash and does not need network access. |
+| [spec/](spec/) | JSON schemas, data tables and technical specifications for every format the components exchange. |
+| [scripts/](scripts/) | Android and iOS packaging, archive checks and the pre-commit hook. |
+| [.github/workflows/](.github/workflows/) | Manual macOS workflow that builds and audits the unsigned iOS archive. |
+
+## Building from source
 
 ### Prerequisites
 
@@ -55,6 +77,10 @@ cargo build --locked --manifest-path engine/Cargo.toml --workspace --release --t
 cargo build --locked --manifest-path gdext/Cargo.toml --release --target aarch64-linux-android
 cp gdext/target/aarch64-linux-android/release/libchara_gdext.so viewer/native/
 ```
+
+### iOS arm64
+
+The iOS archive is built on GitHub Actions, not locally. Run **Actions > iOS clean arm64 > Run workflow** on a reviewed commit. It produces an unsigned `gachadot-ios-clean.ipa` and its `SHA256SUMS.txt`. See the [iOS port contract](spec/ios-port.md) for the checks, the optional local data pack and signing.
 
 ### Extract your asset bundle
 
@@ -91,7 +117,74 @@ New-Item -ItemType Directory -Force .\dist\windows-release | Out-Null
 
 For Android, configure the JDK 17 and SDK paths in Godot's Editor Settings. Open Project > Export > Android, set the release keystore, alias and password locally, and leave only `arm64-v8a` enabled. Export the APK with debug disabled. Use the same signing key for updates, increase the version code, and keep keystore credentials out of source control. The clean APK needs a separate bundle in a folder the app can read.
 
-## Modding & User Data
+## Testing and reliability
+
+All tests in the repository use synthetic fixtures. They need no APK, extracted bundle or network access, so they can run in public CI. Tests that need real game data are run locally against a private bundle and are not part of the repository.
+
+| Suite | What it covers | Command |
+|---|---|---|
+| Engine | Character state, codecs, composition, animation, combat, gacha and Mini Game rules, plus CLI smoke tests | `cargo test --locked --manifest-path engine/Cargo.toml --workspace` |
+| Lints | Engine and bridge, warnings treated as errors | `cargo clippy --locked --manifest-path engine/Cargo.toml --workspace --all-targets -- -D warnings`, then the same with `gdext/Cargo.toml` |
+| Extractor | Bundle layout, timelines, leaves, audio, fonts, texts and data tables, built from synthetic SWF fixtures | `python -B -m unittest discover -s extractor -p "test_*.py"` with `FFDEC_HOME` and `JJS` set |
+| Bridge FFI | Units, reserves and mods through the debug DLL in an isolated Godot project | `.\gdext\tests\run_ffi.ps1 -Godot $godot -Suite units` (also `reserves`, `mods`) |
+| Viewer | Scene lifecycle, navigation, persistence, rendering, FFI hardening, Mini Games and Battle | `& $godot --headless --path .\viewer --script res://tests/<name>.gd` |
+| iOS archive | IPA layout, credential-marker scan and the local data pack round trip | `python -B .\scripts\test_ios_ipa.py` |
+
+Viewer tests whose names end in `_gdext` need the debug bridge built first. Headless runs do not measure pixels. Add `--rendering-method gl_compatibility` instead of `--headless` to run the pixel checks on a real OpenGL framebuffer. Each test exits with code 0 on success.
+
+Reliability safeguards:
+
+- The engine has no external dependencies, and every build uses `--locked`.
+- Scene tests check with weak references that each scene and native session is freed when you leave it.
+- Saves are written to a temporary file and then renamed. A corrupt slot file is kept until you save manually.
+- The iOS workflow pins actions by commit, verifies the Godot editor and template SHA-256 and uses read-only repository permissions.
+- The [pre-commit hook](scripts/pre-commit) blocks game assets, binaries, keystores and credential patterns from being committed.
+
+## Distribution
+
+Official Gacha Dot builds are published only on the [Releases page](https://github.com/Andres3810/gacha-dot/releases) of [Andres3810/gacha-dot](https://github.com/Andres3810/gacha-dot). Each release lists a SHA-256 checksum for every file. Verify the checksum before running a build.
+
+Official builds contain only Gacha Dot code and the Godot runtime. They never include Gacha Club art, audio, fonts, text or data. Any build that bundles game assets, or that is offered elsewhere, is not an official release. Do not redistribute your extracted bundle or a build that contains it.
+
+| Platform | Official artifact |
+|---|---|
+| Windows x64 | Executable, PCK and `chara_gdext.dll`, kept in one folder |
+| Android `arm64-v8a` | Signed APK. Updates are signed with the same key. |
+| iOS arm64 | Unsigned IPA produced by the iOS workflow. You sign it yourself. |
+
+## Known limitations
+
+### Platform differences
+
+| | Windows x64 | Android `arm64-v8a` | iOS arm64 |
+|---|---|---|---|
+| Status | Main target | Supported | Experimental |
+| Rendering | Compatibility renderer over ANGLE/Direct3D 11 | OpenGL ES 3 | OpenGL ES 3 |
+| Bundle location | Any folder you select | A folder the app can read | Files app or an optional local data pack |
+| Frame rate unlock and Render Profiler | Available | Not available | Not available |
+| PNG sequence export | Any folder | Default folder or an accessible folder only | Not verified on devices |
+| Installation | Unzip and run | Install the APK | Sign the IPA yourself; not an App Store build |
+
+- Only `arm64-v8a` is built for Android. 32-bit and x86 devices are not supported.
+- iOS requires iOS 15.0 or later and a device with at least 4 GB of RAM. Installation with ESign or TrollStore depends on the device and iOS version. Rendering, memory use and lifecycle still need to be verified on physical devices.
+- No Linux or macOS desktop export preset exists.
+- On Android, uninstalling or clearing app data can erase the profile.
+
+### Experimental features
+
+These features are off by default and are not required for normal play. Enable them in Options > Advanced.
+
+- **Sandbox** gives a separate in-memory economy for testing. Only the on/off preference is saved; Sandbox progress is not.
+- **OC Animator** edits and plays character animation clips in Studio.
+
+### Differences from the original game
+
+- Gacha Dot is a reimplementation, not an emulator. Drawing is not pixel-identical, and frame timing, input order and random draws do not match the original.
+- Online features, online character codes and the original game's services are not implemented.
+- Some modes and items depend on the data present in your extracted bundle.
+- The interface is available in English and Spanish.
+
+## Modding & user data
 
 On Windows, Godot maps `user://` to `%APPDATA%\gachadot`. On Android it uses the app's private storage. Each mod lives in `mods/<folder>/` under that root and contains `mod.json` and your own PNG files. For example, put `paper.png` next to this manifest, then reload and enable the mod in Options > Advanced > Mods:
 
@@ -104,8 +197,36 @@ On Windows, Godot maps `user://` to `%APPDATA%\gachadot`. On Android it uses the
 
 Use `add` for a new item or `override` with a `target_id` to replace one. Keep mod and entry IDs stable so saves resolve the same items. See the [manifest schema](spec/mod-format.schema.json) for categories and tintable layers. Options > Advanced imports MP3 or Ogg Vorbis music into `custom_audio/`. Studio imports PNG, JPEG or WebP backgrounds into `custom_bgs/`.
 
-To back up or migrate a Windows profile, close the app and copy the whole `gachadot` folder, not just a character code. It includes slots, reserves, economy, Studio scenes, settings, mods and custom media. Back up any existing destination profile before restoring the copy. Keep the external bundle separately and select its new location in Options. The app does not search older profile folders automatically. On Android, uninstalling or clearing app data can erase the profile; use a signed in-place update instead.
+To back up or migrate a Windows profile, close the app and copy the whole `gachadot` folder, not just a character code. It includes slots, reserves, economy, Studio scenes, settings, mods and custom media. Back up any existing destination profile before restoring the copy. Keep the external bundle separately and select its new location in Options. The app does not search older profile folders automatically. On Android, use a signed in-place update instead of reinstalling.
 
-## License & Disclaimer
+## Contributing
 
-The source code is licensed under the [Mozilla Public License 2.0](LICENSE). This is a clean-room project. It does not distribute assets, audio, fonts or proprietary code from the original game. Extract only material you are authorized to use, and do not redistribute the extracted bundle. Gacha Dot is not affiliated with or endorsed by Lunime.
+Contributions are welcome for Gacha Dot's own code: the engine, bridge, viewer, extractor, specifications, tests and scripts.
+
+1. Open an issue before large changes so the scope can be agreed first.
+2. Install the pre-commit hook: `Copy-Item .\scripts\pre-commit .\.git\hooks\pre-commit`. Git for Windows runs it with its bundled Bash.
+3. Keep the engine free of external dependencies. Add crates only to the bridge, and commit the updated lockfile.
+4. Before opening a pull request, run the engine tests, both Clippy commands and the tests for the areas you changed. Add tests with synthetic data for new behavior.
+5. Write documentation and code comments in plain technical English. Describe the current behavior of the code, not its development history.
+
+Do not submit:
+
+- APKs, SWF or ABC files, decompiled code or excerpts of it.
+- Art, audio, fonts, text, screenshots or extracted data from Gacha Club.
+- Save files or logs that contain game data, personal paths or credentials.
+
+When documenting original behavior in `spec/`, describe it in your own words and refer to symbols by name. By submitting a contribution you confirm you have the right to license it under MPL-2.0.
+
+## License and attribution
+
+| Material | Owner | Terms |
+|---|---|---|
+| Gacha Dot source code, specifications, tests and scripts | Gacha Dot contributors | [Mozilla Public License 2.0](LICENSE) |
+| Gacha Club, including its characters, art, audio, text, names and logos | Lunime | Not licensed by this project and not included in this repository or its releases |
+| Your extracted bundle | Derived from your copy of Gacha Club; Lunime's rights apply | For your own use only. Do not redistribute it. |
+| Godot Engine, included in exported builds | Godot Engine contributors | MIT License, plus the licenses of its third-party components |
+| `godot` Rust crate and the bridge's other dependencies | Their respective authors | The licenses listed for each package in [gdext/Cargo.lock](gdext/Cargo.lock) |
+| FFDec (JPEXS Free Flash Decompiler) | JPEXS contributors | Its own license. Not included; you install it separately for extraction. |
+| Mods and custom media | Their authors | Chosen by each author |
+
+"Gacha Club" and "Lunime" are used only to identify the game this project is compatible with. The MPL-2.0 license covers only Gacha Dot's own code and documentation. It grants no rights to Lunime's intellectual property. Use only material you are authorized to use.
